@@ -604,9 +604,9 @@
       "deactivateTitle": "¿Quitar el acceso a {name}?",
       "deactivateBody": "{name} sigue en tu equipo y conserva todo lo suyo, pero no podrá iniciar sesión. Esto se puede revertir: puedes devolverle el acceso cuando quieras, desde esta misma lista. Úsalo cuando alguien se ausenta por un tiempo.",
       "deactivateCoursesLoading": "Contando los cursos de {name}...",
-      "deactivateCoursesNone": "{name} no tiene cursos cubiertos por tu empresa.",
-      "deactivateCoursesOne": "{name} tiene 1 curso cubierto por tu empresa. Quitar el acceso no se lo retira.",
-      "deactivateCoursesMany": "{name} tiene {n} cursos cubiertos por tu empresa. Quitar el acceso no se los retira.",
+      "deactivateCoursesNone": "{name} no tiene cursos matriculados por tu empresa.",
+      "deactivateCoursesOne": "{name} tiene 1 curso matriculado por tu empresa. Quitar el acceso no se lo retira.",
+      "deactivateCoursesMany": "{name} tiene {n} cursos matriculados por tu empresa. Quitar el acceso no se los retira.",
       "deactivateCoursesUnknown": "No pudimos contar ahora los cursos de {name}. Puedes quitar el acceso igual.",
       "deactivated": "{name} ya no puede iniciar sesión.",
       "activate": "Devolver el acceso",
@@ -901,7 +901,7 @@
   },
   "training": {
     "pageTitle": "Cursos para tu equipo",
-    "intro": "Elige un curso, marca a las personas que deben tenerlo y cúbrelas a todas de una vez.",
+    "intro": "Elige un curso, marca a las personas que deben tenerlo y matricúlalas a todas de una vez.",
     "backToTeam": "Volver a tu equipo",
     "loadingCatalog": "Cargando los cursos...",
     "retryLoad": "Intentar de nuevo",
@@ -928,11 +928,11 @@
     "courseLabel": "Curso",
     "coursePlaceholder": "Elige un curso",
     "modeLabel": "¿Qué quieres hacer?",
-    "modeCover": "Cubrir el curso",
-    "modeStop": "Dejar de cubrir",
+    "modeCover": "Matricular en el curso",
+    "modeStop": "Desmatricular",
     "peopleTitle": "Tu gente",
     "peopleEmpty": "Todavía no hay nadie en tu equipo para elegir.",
-    "peopleOnlyInvited": "Tu equipo solo tiene invitaciones pendientes por ahora. Podrás cubrir a las personas cuando las acepten.",
+    "peopleOnlyInvited": "Tu equipo solo tiene invitaciones pendientes por ahora. Podrás matricular a las personas cuando las acepten.",
     "peopleLoading": "Cargando a tu gente...",
     "peopleError": "No pudimos cargar a tu gente. Intenta de nuevo en un momento.",
     "chooseCourseFirst": "Elige un curso para ver a tu gente.",
@@ -940,13 +940,13 @@
     "selectPerson": "Seleccionar a {name}",
     "unnamed": "Persona sin nombre",
     "coverage": {
-      "covered": "Cubierto",
-      "notCovered": "Sin cubrir",
+      "covered": "Matriculado",
+      "notCovered": "Sin matricular",
       "unknown": "Sin comprobar",
       "couldNotCheck": "No se pudo comprobar",
       "checking": "Comprobando..."
     },
-    "coverageUnavailable": "No pudimos comprobar quién ya tiene este curso, así que nadie se muestra como cubierto o sin cubrir. Puedes continuar igual.",
+    "coverageUnavailable": "No pudimos comprobar quién ya tiene este curso, así que nadie se muestra como matriculado o sin matricular. Puedes continuar igual.",
     "coverageRetry": "Comprobar de nuevo",
     "page": {
       "prev": "Anterior",
@@ -954,19 +954,19 @@
       "range": "{from}-{to} de {total}"
     },
     "selected": "{n} seleccionadas",
-    "cover": "Cubrir a {n} seleccionadas",
-    "coverNothing": "Cubrir a las personas seleccionadas",
-    "stop": "Dejar de cubrir a {n} seleccionadas",
-    "stopNothing": "Dejar de cubrir a las personas seleccionadas",
+    "cover": "Matricular a {n} seleccionadas",
+    "coverNothing": "Matricular a las personas seleccionadas",
+    "stop": "Desmatricular a {n} seleccionadas",
+    "stopNothing": "Desmatricular a las personas seleccionadas",
     "progress": "Enviando tanda {i} de {n}",
     "nothingToSend": "No había nada que enviar: ninguna de las personas seleccionadas puede recibir esta acción ahora.",
     "confirm": {
-      "title": "¿Dejar de cubrir este curso a {n} seleccionadas?",
+      "title": "¿Desmatricular de este curso a {n} seleccionadas?",
       "loses": "Esas personas pierden el acceso al curso.",
       "keeps": "Su avance y sus notas se conservan.",
-      "reversible": "Puedes volver a cubrirlas cuando quieras.",
-      "yes": "Sí, dejar de cubrir",
-      "no": "Seguir cubriendo"
+      "reversible": "Puedes volver a matricularlas cuando quieras.",
+      "yes": "Sí, desmatricular",
+      "no": "Mantener la matrícula"
     },
     "results": {
       "title": "Resultado, persona por persona",
@@ -986,8 +986,8 @@
         "noatendida": "Sin atender"
       },
       "about": {
-        "cubrir": "Cubriendo este curso",
-        "dejar": "Dejando de cubrir este curso"
+        "cubrir": "Matriculando en este curso",
+        "dejar": "Desmatriculando de este curso"
       }
     },
     "result": {
@@ -1003,7 +1003,7 @@
       "dejar": {
         "uncovered": "Ya no tiene acceso. Su avance y sus notas se conservan.",
         "not_covered": "No tenía el curso activo. No se tocó nada.",
-        "enrol_failed": "No se pudo dejar de cubrir."
+        "enrol_failed": "No se pudo desmatricular."
       }
     },
     "detail": {

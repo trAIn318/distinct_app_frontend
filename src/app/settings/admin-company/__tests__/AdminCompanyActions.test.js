@@ -40,6 +40,15 @@ import es from "../../../../i18n/messages/es.json";
 // Sin I18nProvider, `useT` cae al ingles de en.json: TODA asercion de texto va
 // contra el ingles.
 
+/**
+ * El aviso del conteo de cursos tal y como lo pinta el dialogo, SACADO de
+ * en.json. Estaba escrito a mano (`/has 3 courses covered/i`) y se cayo el dia
+ * que la direccion cambio el vocabulario a ENROLL, sin que hubiera ningun
+ * defecto: la prueba solo repetia el copy.
+ */
+const avisoDeCursos = (clave, n) =>
+  en.companyAdmin.panel[clave].replace("{name}", "Juan Perez").replace("{n}", n);
+
 /** Un miembro del personal (rol 3): el backend acepta escrituras sobre el. */
 function miembro(extra = {}) {
   return {
@@ -1129,16 +1138,16 @@ describe("desactivar AVISA cuantos cursos tiene, pedido aparte del boton", () =>
   it("muestra el numero: varios, uno, y cero (que es un 0 de verdad)", async () => {
     getCursosCubiertos.mockResolvedValue({ cursos_cubiertos: 3 });
     const d = await abrirDesactivar();
-    await waitFor(() => expect(d.textContent).toMatch(/juan perez has 3 courses covered by your company/i));
+    await waitFor(() => expect(d.textContent).toContain(avisoDeCursos("deactivateCoursesMany", 3)));
     cleanup();
     getCursosCubiertos.mockResolvedValue({ cursos_cubiertos: 1 });
     const d1 = await abrirDesactivar();
-    await waitFor(() => expect(d1.textContent).toMatch(/has 1 course covered/i));
+    await waitFor(() => expect(d1.textContent).toContain(avisoDeCursos("deactivateCoursesOne", 1)));
     expect(d1.textContent).not.toMatch(/1 courses/i);
     cleanup();
     getCursosCubiertos.mockResolvedValue({ cursos_cubiertos: 0 });
     const d0 = await abrirDesactivar();
-    await waitFor(() => expect(d0.textContent).toMatch(/has no courses covered/i));
+    await waitFor(() => expect(d0.textContent).toContain(avisoDeCursos("deactivateCoursesNone", 0)));
   });
 
   it("si NO se pudo contar lo dice asi (no un 0) y deja desactivar igual", async () => {
@@ -1148,7 +1157,7 @@ describe("desactivar AVISA cuantos cursos tiene, pedido aparte del boton", () =>
     getCursosCubiertos.mockRejectedValue(e);
     const d = await abrirDesactivar();
     await waitFor(() => expect(d.textContent).toMatch(/could not count the courses juan perez has/i));
-    expect(d.textContent).not.toMatch(/no courses covered/i);
+    expect(d.textContent).not.toContain(avisoDeCursos("deactivateCoursesNone", 0));
     expect(d.textContent).not.toMatch(/\b0\b/);
     // el texto del servidor nunca sale
     expect(document.body.textContent).not.toMatch(/moodle/i);
@@ -1204,7 +1213,7 @@ describe("desactivar AVISA cuantos cursos tiene, pedido aparte del boton", () =>
     await tablaCon(2);
     fireEvent.click(screen.getByRole("button", { name: /^turn off access for juan perez$/i }));
     const d = await screen.findByRole("dialog");
-    await waitFor(() => expect(d.textContent).toMatch(/juan perez has 3 courses/i));
+    await waitFor(() => expect(d.textContent).toContain(avisoDeCursos("deactivateCoursesMany", 3)));
     fireEvent.click(screen.getByRole("button", { name: /^keep as is$/i }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
 

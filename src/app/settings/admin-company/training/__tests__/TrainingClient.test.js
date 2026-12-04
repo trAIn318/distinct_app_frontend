@@ -75,7 +75,27 @@ async function abrir({ catalogo = CATALOGO, gente = personas(1, 4, 4) } = {}) {
 
 const casilla = (id) => screen.getByRole("checkbox", { name: `Select Nombre${id} Apellido` });
 const marcar = (...ids) => ids.forEach((id) => fireEvent.click(casilla(id)));
-const botonCubrir = () => screen.getByRole("button", { name: /^Cover \d+ selected$|^Cover the selected people$/ });
+
+/**
+ * El nombre accesible de un boton, SACADO de en.json en vez de escrito a mano.
+ *
+ * Estaba a mano (`/^Cover \d+ selected$/`) y el dia que la direccion pidio
+ * cambiar el vocabulario a ENROLL se cayeron 42 pruebas que no tenian ningun
+ * defecto: solo repetian el copy. Derivarlo deja que el copy cambie sin tocar
+ * las pruebas, y una clave que desaparezca sigue reventando, que es lo que si
+ * queremos ver.
+ */
+function nombreDe(...plantillas) {
+  const alternativas = plantillas
+    .map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\{n\\}", "\\d+"))
+    .join("|");
+  return new RegExp(`^(${alternativas})$`);
+}
+
+const BOTON_MATRICULAR = nombreDe(en.training.cover, en.training.coverNothing);
+const BOTON_DESMATRICULAR = nombreDe(en.training.stop);
+
+const botonCubrir = () => screen.getByRole("button", { name: BOTON_MATRICULAR });
 
 beforeEach(() => {
   replace.mockClear();
@@ -315,7 +335,7 @@ describe("dejar de cubrir", () => {
     await abrir();
     fireEvent.click(screen.getByRole("radio", { name: en.training.modeStop }));
     marcar(1);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     // todavia no se hizo nada
     expect(dejarDeCubrirCurso).not.toHaveBeenCalled();
     const dialogo = screen.getByRole("alertdialog");
@@ -334,7 +354,7 @@ describe("dejar de cubrir", () => {
     await abrir();
     fireEvent.click(screen.getByRole("radio", { name: en.training.modeStop }));
     marcar(1);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.no }));
     expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(dejarDeCubrirCurso).not.toHaveBeenCalled();
@@ -352,7 +372,7 @@ describe("dejar de cubrir", () => {
     await abrir();
     fireEvent.click(screen.getByRole("radio", { name: en.training.modeStop }));
     marcar(1, 2, 3, 4);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.yes }));
     await screen.findByText(en.training.results.title);
     expect(screen.getByText(en.training.result.dejar.uncovered)).toBeInTheDocument();
@@ -374,7 +394,7 @@ describe("dejar de cubrir", () => {
     await abrir();
     fireEvent.click(screen.getByRole("radio", { name: en.training.modeStop }));
     marcar(1);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.yes }));
     fireEvent.click(await screen.findByRole("button", { name: "Try again for the 1 not finished" }));
     await waitFor(() => expect(dejarDeCubrirCurso).toHaveBeenCalledTimes(2));
@@ -504,7 +524,7 @@ describe("la palabra Moodle no aparece en ningun estado", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: en.training.modeStop }));
     fireEvent.click(screen.getByRole("checkbox", { name: en.training.selectAllPage }));
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     sinMoodle();
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.yes }));
     await waitFor(() => expect(dejarDeCubrirCurso).toHaveBeenCalled());
@@ -534,7 +554,7 @@ describe("la copia existe en los dos idiomas", () => {
 describe("la cobertura que se aprende al DEJAR de cubrir", () => {
   const modoDejar = () => fireEvent.click(screen.getByRole("radio", { name: en.training.modeStop }));
   const dejar = () => {
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.yes }));
   };
   const estadoDe = (id) => within(casilla(id).closest("li")).getByText(
@@ -654,7 +674,7 @@ describe("las personas desactivadas", () => {
     fireEvent.click(screen.getByRole("radio", { name: en.training.modeStop }));
     expect(casilla(2)).not.toBeDisabled();
     marcar(2);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.yes }));
     await waitFor(() => expect(dejarDeCubrirCurso).toHaveBeenCalledWith(7, [2]));
     await waitFor(() => expect(within(casilla(2).closest("li")).getByText(en.training.coverage.notCovered)).toBeInTheDocument());
@@ -675,7 +695,7 @@ describe("accesibilidad de la lista", () => {
     await abrir();
     fireEvent.click(screen.getByRole("radio", { name: en.training.modeStop }));
     marcar(1);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.yes }));
     await waitFor(() => expect(dejarDeCubrirCurso).toHaveBeenCalled());
     expect(document.activeElement).not.toBe(document.body);
@@ -975,7 +995,7 @@ describe("la seleccion se poda cuando lo que la invalidaba cambia", () => {
     soltar({ filas: [cob(1, "covered"), cob(2, "covered"), cob(3, "not_covered")] });
     // el HECHO: el contador baja porque la seleccion se podo
     await waitFor(() => expect(seleccionadas(1)).toBeInTheDocument());
-    expect(botonCubrir()).toHaveTextContent("Cover 1 selected");
+    expect(botonCubrir()).toHaveTextContent(en.training.cover.replace("{n}", 1));
     fireEvent.click(botonCubrir());
     await waitFor(() => expect(cubrirCurso).toHaveBeenCalledWith(7, [3]));
     // y del resto no queda una tabla que no diga nada de ellas
@@ -1056,14 +1076,14 @@ describe("tras una fila INCIERTA la lista deja de afirmar lo que ya no sabe", ()
     expect(estadoDeCob(1)).toHaveTextContent(en.training.coverage.couldNotCheck);
   });
 
-  it("dejar con moodle_acepto_pero_no_pude_releer: de 'Covered' pasa a 'Could not check'", async () => {
+  it("dejar con moodle_acepto_pero_no_pude_releer: de 'Enrolled' pasa a 'Could not check'", async () => {
     getCoberturaDeCurso.mockResolvedValue({ filas: [cob(1, "covered")] });
     dejarDeCubrirCurso.mockResolvedValue({ filas: [fila(1, "enrol_failed", "moodle_acepto_pero_no_pude_releer")] });
     await abrir();
     await waitFor(() => expect(estadoDeCob(1)).toHaveTextContent(en.training.coverage.covered));
     modoDejarFinal();
     marcar(1);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.yes }));
     await screen.findByText(en.training.results.title);
     expect(estadoDeCob(1)).toHaveTextContent(en.training.coverage.couldNotCheck);
@@ -1142,7 +1162,7 @@ describe("el resumen suma las filas, y el panel dice de que accion habla", () =>
     await abrir();
     modoDejarFinal();
     marcar(1);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     fireEvent.click(screen.getByRole("button", { name: en.training.confirm.yes }));
     await screen.findByText(en.training.results.title);
     expect(screen.getByText(en.training.results.about.dejar)).toBeInTheDocument();
@@ -1156,20 +1176,20 @@ describe("la confirmacion en linea dice sobre cuantas, atiende Escape y congela 
     await abrirDosPaginas();
     modoDejarFinal();
     marcar(1, 3);
-    fireEvent.click(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    fireEvent.click(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     return screen.getByRole("alertdialog");
   }
 
   it("el titulo dice SOBRE CUANTAS personas", async () => {
     const d = await abrirConfirmacion();
-    expect(within(d).getByRole("heading", { name: "Stop covering this course for 2 selected?" })).toBeInTheDocument();
+    expect(within(d).getByRole("heading", { name: en.training.confirm.title.replace("{n}", 2) })).toBeInTheDocument();
   });
 
   it("Escape la cierra y devuelve el foco al boton que la abrio, sin llamar a nada", async () => {
     await abrirConfirmacion();
     fireEvent.keyDown(document, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Stop covering \d+ selected$/ }));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: BOTON_DESMATRICULAR }));
     expect(dejarDeCubrirCurso).not.toHaveBeenCalled();
   });
 
