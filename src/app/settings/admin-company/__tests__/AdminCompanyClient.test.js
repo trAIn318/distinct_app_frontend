@@ -40,6 +40,15 @@ import en from "../../../../i18n/messages/en.json";
 import es from "../../../../i18n/messages/es.json";
 
 // Sin I18nProvider, useT cae al ingles de en.json: todo se asserta en ingles.
+/**
+ * El aviso del conteo de cursos tal y como lo pinta el dialogo, SACADO de
+ * en.json. Estaba escrito a mano (`/has 3 courses covered/i`) y se cayo el dia
+ * que la direccion cambio el vocabulario a ENROLL, sin que hubiera ningun
+ * defecto: la prueba solo repetia el copy.
+ */
+const avisoDeCursos = (clave, n) =>
+  en.companyAdmin.panel[clave].replace("{name}", "Juan Perez").replace("{n}", n);
+
 const EMPEZAR = /no one on your team yet/i;
 const REINTENTAR = /try again/i;
 
@@ -897,7 +906,7 @@ describe("claude.md 2.1 — como maximo UN dorado por vista, en todos los estado
     expect(d.textContent).toMatch(/counting the courses/i);
     expect(dorados(), "desactivar, contando").toBe(1);
     await act(async () => { soltar({ cursos_cubiertos: 2 }); });
-    await waitFor(() => expect(d.textContent).toMatch(/has 2 courses covered/i));
+    await waitFor(() => expect(d.textContent).toContain(avisoDeCursos("deactivateCoursesMany", 2)));
     expect(dorados(), "desactivar, con el conteo").toBe(1);
     fireEvent.click(screen.getByRole("button", { name: /^keep as is$/i }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());

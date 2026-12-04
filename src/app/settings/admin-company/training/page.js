@@ -4,7 +4,7 @@ import styles from "./page.module.css";
 
 export const metadata = {
   title: "Courses for your team | Distinct Hospitality Solutions",
-  description: "Choose a course and cover several people on your team at once.",
+  description: "Choose a course and enroll several people on your team at once.",
 };
 
 export default async function TrainingPage() {

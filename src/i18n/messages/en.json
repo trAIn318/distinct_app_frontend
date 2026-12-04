@@ -604,9 +604,9 @@
       "deactivateTitle": "Turn off access for {name}?",
       "deactivateBody": "{name} stays on your team and keeps everything of theirs, but will not be able to sign in. This can be undone: you can turn their access back on whenever you want, from this same list. Use it when someone is away for a while.",
       "deactivateCoursesLoading": "Counting the courses {name} has...",
-      "deactivateCoursesNone": "{name} has no courses covered by your company.",
-      "deactivateCoursesOne": "{name} has 1 course covered by your company. Turning off access does not remove it.",
-      "deactivateCoursesMany": "{name} has {n} courses covered by your company. Turning off access does not remove them.",
+      "deactivateCoursesNone": "{name} has no course enrollments from your company.",
+      "deactivateCoursesOne": "{name} has 1 course enrollment from your company. Turning off access does not remove it.",
+      "deactivateCoursesMany": "{name} has {n} course enrollments from your company. Turning off access does not remove them.",
       "deactivateCoursesUnknown": "We could not count the courses {name} has right now. You can turn off access anyway.",
       "deactivated": "{name} can no longer sign in.",
       "activate": "Turn access back on",
@@ -901,7 +901,7 @@
   },
   "training": {
     "pageTitle": "Courses for your team",
-    "intro": "Choose a course, mark the people who should have it, and cover them all in one go.",
+    "intro": "Choose a course, mark the people who should have it, and enroll them all in one go.",
     "backToTeam": "Back to your team",
     "loadingCatalog": "Loading the courses...",
     "retryLoad": "Try again",
@@ -928,11 +928,11 @@
     "courseLabel": "Course",
     "coursePlaceholder": "Choose a course",
     "modeLabel": "What do you want to do?",
-    "modeCover": "Cover the course",
-    "modeStop": "Stop covering",
+    "modeCover": "Enroll in the course",
+    "modeStop": "End enrollment",
     "peopleTitle": "Your people",
     "peopleEmpty": "There is nobody on your team to choose yet.",
-    "peopleOnlyInvited": "Your team only has pending invitations so far. People can be covered once they accept.",
+    "peopleOnlyInvited": "Your team only has pending invitations so far. People can be enrolled once they accept.",
     "peopleLoading": "Loading your people...",
     "peopleError": "We could not load your people. Try again in a moment.",
     "chooseCourseFirst": "Choose a course to see your people.",
@@ -940,13 +940,13 @@
     "selectPerson": "Select {name}",
     "unnamed": "Person without a name",
     "coverage": {
-      "covered": "Covered",
-      "notCovered": "Not covered",
+      "covered": "Enrolled",
+      "notCovered": "Not enrolled",
       "unknown": "Not checked",
       "couldNotCheck": "Could not check",
       "checking": "Checking..."
     },
-    "coverageUnavailable": "We could not check who already has this course, so nobody is shown as covered or not covered. You can still continue.",
+    "coverageUnavailable": "We could not check who already has this course, so nobody is shown as enrolled or not enrolled. You can still continue.",
     "coverageRetry": "Check again",
     "page": {
       "prev": "Previous",
@@ -954,19 +954,19 @@
       "range": "{from}-{to} of {total}"
     },
     "selected": "{n} selected",
-    "cover": "Cover {n} selected",
-    "coverNothing": "Cover the selected people",
-    "stop": "Stop covering {n} selected",
-    "stopNothing": "Stop covering the selected people",
+    "cover": "Enroll {n} selected",
+    "coverNothing": "Enroll the selected people",
+    "stop": "End enrollment for {n} selected",
+    "stopNothing": "End enrollment for the selected people",
     "progress": "Sending batch {i} of {n}",
     "nothingToSend": "There was nothing to send: none of the selected people can take this action right now.",
     "confirm": {
-      "title": "Stop covering this course for {n} selected?",
+      "title": "End enrollment in this course for {n} selected?",
       "loses": "Those people lose access to the course.",
       "keeps": "Their progress and grades are kept.",
-      "reversible": "You can cover them again whenever you want.",
-      "yes": "Yes, stop covering",
-      "no": "Keep covering"
+      "reversible": "You can enroll them again whenever you want.",
+      "yes": "Yes, end enrollment",
+      "no": "Keep them enrolled"
     },
     "results": {
       "title": "Result, person by person",
@@ -986,8 +986,8 @@
         "noatendida": "Not handled"
       },
       "about": {
-        "cubrir": "Covering this course",
-        "dejar": "Stopping coverage of this course"
+        "cubrir": "Enrolling in this course",
+        "dejar": "Ending enrollment in this course"
       }
     },
     "result": {
@@ -1003,7 +1003,7 @@
       "dejar": {
         "uncovered": "No longer has access. Progress and grades are kept.",
         "not_covered": "Did not have the course active. Nothing was touched.",
-        "enrol_failed": "Could not stop covering."
+        "enrol_failed": "Could not end the enrollment."
       }
     },
     "detail": {
