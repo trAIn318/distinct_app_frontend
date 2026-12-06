@@ -4,7 +4,8 @@
  * AnalyticsUploadClient — pantalla "Cargar ventas" (analytics del Dashboard
  * Analítico). Mismo patrón que EvalClient.js: guard de auth con
  * useEffect/router.replace, useT() por namespace, useState, try/catch con
- * err.message del backend como mensaje preferente.
+ * errorMessageFor(err, tr, { safe: true }) para los errores: el texto crudo
+ * del backend NO se pinta, porque esta escrito a mano en un solo idioma.
  *
  * Flujo: seleccionar propiedad (o crear una nueva inline) -> elegir archivo
  * (.zip o Sales by day.csv) -> Vista previa (dry-run, previewUpload) ->
@@ -27,10 +28,16 @@ import {
   salesTemplateCsv,
 } from "../../../../lib/analytics";
 import { useT } from "../../../../i18n/client";
+import { errorMessageFor } from "../../../../lib/companyAdmin";
 import styles from "./page.module.css";
 
 export default function AnalyticsUploadClient() {
   const t = useT("analytics");
+  // `tr` traduce los ERRORES, y apunta al namespace `companyAdmin` porque
+  // es ahi donde viven las claves `errors.*` que devuelve
+  // `errorMessageFor` (mismo precedente que accept-invitation). `t` sigue
+  // siendo el de esta pantalla.
+  const tr = useT("companyAdmin");
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [properties, setProperties] = useState(null);
@@ -71,7 +78,7 @@ export default function AnalyticsUploadClient() {
       })
       .catch((err) => {
         if (!cancelled) {
-          setPropsError(err.message || t("unavailable"));
+          setPropsError(errorMessageFor(err, tr, { safe: true }));
           setProperties([]);
         }
       });
@@ -136,7 +143,7 @@ export default function AnalyticsUploadClient() {
       setNewCurrency("USD");
       setNewCompId("");
     } catch (err) {
-      setCreateError(err.message || t("unavailable"));
+      setCreateError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setCreating(false);
     }
@@ -151,7 +158,7 @@ export default function AnalyticsUploadClient() {
       const data = await previewUpload(selectedId, file);
       setSummary(data.summary);
     } catch (err) {
-      setPreviewError(err.message || t("unavailable"));
+      setPreviewError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setPreviewing(false);
     }
@@ -164,7 +171,7 @@ export default function AnalyticsUploadClient() {
       const data = await commitUpload(selectedId, file);
       setCommitted(data.summary);
     } catch (err) {
-      setConfirmError(err.message || t("unavailable"));
+      setConfirmError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setConfirming(false);
     }

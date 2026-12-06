@@ -6,10 +6,16 @@ import Link from "next/link";
 import { exportMyDataApi, deleteAccountApi } from "../../lib/api";
 import { getCurrentUser, isAuthenticated, clearSession } from "../../lib/session";
 import { useT } from "../../i18n/client";
+import { errorMessageFor } from "../../lib/companyAdmin";
 import styles from "./account.module.css";
 
 export default function AccountClient() {
   const t = useT("account");
+  // `tr` traduce los ERRORES, y apunta al namespace `companyAdmin` porque
+  // es ahi donde viven las claves `errors.*` que devuelve
+  // `errorMessageFor` (mismo precedente que accept-invitation). `t` sigue
+  // siendo el de esta pantalla.
+  const tr = useT("companyAdmin");
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [ready, setReady] = useState(false);
@@ -55,7 +61,7 @@ export default function AccountClient() {
       URL.revokeObjectURL(url);
       setExportDone(true);
     } catch (err) {
-      setExportError(err.message || t("errExport"));
+      setExportError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setExporting(false);
     }
@@ -75,7 +81,7 @@ export default function AccountClient() {
       router.replace("/?deleted=1");
       router.refresh();
     } catch (err) {
-      setDeleteError(err.message || t("errDelete"));
+      setDeleteError(errorMessageFor(err, tr, { safe: true }));
       setDeleting(false);
     }
   }

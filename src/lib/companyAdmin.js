@@ -225,6 +225,12 @@ export function filterRoster(rows, q) {
 // pantalla es la primera impresión de un cliente que puede estar en inglés, así
 // que los casos conocidos se mapean a claves i18n propias. El texto del backend
 // queda solo como último recurso.
+//
+// Esto dejó de ser solo del panel Admin Company: ONCE pantallas lo usan. Las
+// ocho que antes hacían `err.message || t("respaldo")` lo llaman con
+// `{ safe: true }`, que se salta el texto del backend, y por eso cada una pide
+// un segundo traductor apuntado a ESTE namespace (`companyAdmin`), que es
+// donde viven las claves `errors.*`. El precedente es accept-invitation.
 
 const ERROR_KEY_PREFIX = "errors.";
 
@@ -278,6 +284,50 @@ const ERROR_CODES = Object.freeze({
   fileNoEmailColumn: "fileNoEmailColumn",
   fileUnreadable: "fileUnreadable",
   fileTooManyRows: "fileTooManyRows",
+  // ── Los códigos de las OCHO pantallas que dejaron de pintar `err.message` ──
+  //
+  // Esas pantallas pasaron a `errorMessageFor(err, tr, { safe: true })`, que se
+  // salta el paso del texto crudo. Sin estos códigos, TODO error de esas
+  // pantallas saldría como el genérico, y el genérico es la respuesta honesta
+  // solo para lo que la persona no puede arreglar.
+  //
+  // Aquí está el criterio, y es el único: tiene código el mensaje ACCIONABLE,
+  // el que le dice a la persona algo que puede hacer distinto. Un
+  // "property_id inválido", un `Method "PUT" not allowed.` o un
+  // "Login failed: token generation error." describen un defecto NUESTRO: esos
+  // caen al genérico a propósito, porque pedirle algo a la persona sería
+  // mentirle. Por eso son 19 códigos y no los 143 mensajes del inventario.
+  //
+  // Login, registro y recuperar contraseña (pantallas PÚBLICAS).
+  invalidCredentials: "invalidCredentials",
+  invalidCode: "invalidCode",
+  accountInactive: "accountInactive",
+  accountBlocked: "accountBlocked",
+  usernameTaken: "usernameTaken",
+  emailTaken: "emailTaken",
+  // Mi cuenta: el borrado pide la contraseña y hay que poder reescribirla.
+  wrongPassword: "wrongPassword",
+  // Evaluaciones. Los tres son estados del curso, no fallos del servicio:
+  // "Evaluation service unavailable." SÍ es un fallo y se queda en el 503 ->
+  // `unavailable`, que ya existía.
+  maxAttempts: "maxAttempts",
+  noEvaluation: "noEvaluation",
+  noQuestions: "noQuestions",
+  // Cargar ventas. Los cuatro de archivo son el modo de fallo NÚMERO UNO de
+  // esa pantalla -el export de Toast equivocado-, así que son justo los que no
+  // pueden acabar en un "algo salió mal".
+  propertyInactive: "propertyInactive",
+  noToastProfile: "noToastProfile",
+  fileMissing: "fileMissing",
+  fileZipDamaged: "fileZipDamaged",
+  fileNotToastReport: "fileNotToastReport",
+  fileMissingColumn: "fileMissingColumn",
+  fileNoDataRows: "fileNoDataRows",
+  // Mis propiedades. `duplicateName` es un 409, y sin código saldría por
+  // POR_ESTADO como `already`, cuyo texto habla de PERSONAS en el equipo: un
+  // mensaje que no tiene nada que ver con lo que acaba de pasar.
+  nameRequired: "nameRequired",
+  duplicateName: "duplicateName",
   generic: "generic",
 });
 
@@ -384,6 +434,59 @@ const POR_TEXTO = [
   ["failed to fetch", ERROR_CODES.network],
   ["network request failed", ERROR_CODES.network],
   ["load failed", ERROR_CODES.network],
+  // ── Firmas de las OCHO pantallas que dejaron de pintar `err.message` ──────
+  //
+  // Van AL FINAL del arreglo a propósito. La lista se recorre en orden y gana
+  // la primera coincidencia, así que apilarlas aquí es lo único que garantiza
+  // que ni una de las firmas de arriba cambie de significado: las tres
+  // pantallas que ya usaban `errorMessageFor` siguen resolviendo igual.
+  // Se comprobó una por una que ninguna de estas frases cae en una firma de
+  // arriba, y que ninguna de estas firmas atrapa un mensaje de arriba.
+
+  // Login (api/views.py). "Account inactive." es un 403 y
+  // "Account temporarily blocked." un 423: la firma de texto le gana al estado
+  // justo para que no salgan como "no tienes permiso" ni como el genérico.
+  ["invalid credentials", ERROR_CODES.invalidCredentials],
+  ["account inactive", ERROR_CODES.accountInactive],
+  ["temporarily blocked", ERROR_CODES.accountBlocked],
+  // Un solo código para los dos códigos de un uso: "Invalid or expired code."
+  // (login y registro) y "Invalid or expired reset code." (contraseña).
+  // Decirle a la persona que pida uno nuevo vale igual en los tres sitios.
+  ["invalid or expired", ERROR_CODES.invalidCode],
+  // Registro. Los dos son 409, y `already` -el código del 409- habla de
+  // personas del equipo: aquí no aplica.
+  ["username already taken", ERROR_CODES.usernameTaken],
+  ["email already registered", ERROR_CODES.emailTaken],
+  // Mi cuenta: el 400 del borrado cuando la contraseña no coincide.
+  ["password confirmation is required", ERROR_CODES.wrongPassword],
+  // Evaluaciones (api/eval_views.py).
+  ["maximum attempts reached", ERROR_CODES.maxAttempts],
+  ["no evaluation configured", ERROR_CODES.noEvaluation],
+  ["no questions available", ERROR_CODES.noQuestions],
+  // Cargar ventas (api/analytics_views.py y api/toast_export.py). Estos
+  // llegan en las DOS formas: `detail` los del view y `errors[]` los del
+  // parser, y `textoDeError` ya cubre las dos.
+  ["propiedad esta desactivada", ERROR_CODES.propertyInactive],
+  ["perfil de mapeo", ERROR_CODES.noToastProfile],
+  ["falta el archivo", ERROR_CODES.fileMissing],
+  ["zip esta danado", ERROR_CODES.fileZipDamaged],
+  // Una firma para los DOS mensajes que significan lo mismo para quien sube el
+  // archivo: "no parece el reporte de ventas por día de Toast" y
+  // "no se encontró el reporte de ventas por día dentro del ZIP".
+  ["reporte de ventas por dia", ERROR_CODES.fileNotToastReport],
+  // "requerida", no "obligatoria": la obligatoria es la columna `correo` de la
+  // carga de personas, que ya tiene su propia firma más arriba.
+  ["falta la columna requerida", ERROR_CODES.fileMissingColumn],
+  ["no contiene filas de datos", ERROR_CODES.fileNoDataRows],
+  // Mis propiedades (api/analytics_service.py, `PropertyError`).
+  ["el nombre es obligatorio", ERROR_CODES.nameRequired],
+  ["ya existe una propiedad", ERROR_CODES.duplicateName],
+  ["no perteneces a ninguna compania", ERROR_CODES.noCompany],
+  // El arranque en frío de Render visto desde `api.js`: el servicio gratuito
+  // duerme y el primer intento no llega. Es el mensaje que más veces ve una
+  // persona en el login, y sin firma saldría como el genérico, que no le dice
+  // lo único que importa: que vuelva a intentarlo en un momento.
+  ["may be waking up", ERROR_CODES.unavailable],
 ];
 
 function normalizar(valor) {

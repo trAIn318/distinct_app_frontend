@@ -5,7 +5,8 @@
  * Analítico). Mismo patrón que AnalyticsUploadClient.js / EvalClient.js:
  * guard de auth con useEffect/router.replace, useT() por namespace,
  * useState, cancelled guard en el efecto de montaje, try/catch con
- * err.message del backend como mensaje preferente.
+ * errorMessageFor(err, tr, { safe: true }) para los errores: el texto crudo
+ * del backend NO se pinta, porque esta escrito a mano en un solo idioma.
  *
  * Muestra, por moneda presente en el reporte: 4 KPIs con delta vs. periodo
  * anterior; gráficas Recharts (tendencia de ventas, ventas por día de la
@@ -28,6 +29,7 @@ import {
   buildPropertyCsv,
 } from "../../../lib/analytics";
 import { useT } from "../../../i18n/client";
+import { errorMessageFor } from "../../../lib/companyAdmin";
 import SalesTrendChart from "../../../components/analytics/SalesTrendChart";
 import SalesByPropertyChart from "../../../components/analytics/SalesByPropertyChart";
 import SalesByWeekdayChart from "../../../components/analytics/SalesByWeekdayChart";
@@ -50,6 +52,11 @@ const CHART_LABEL_KEYS = {
 
 export default function PanelClient() {
   const t = useT("analytics");
+  // `tr` traduce los ERRORES, y apunta al namespace `companyAdmin` porque
+  // es ahi donde viven las claves `errors.*` que devuelve
+  // `errorMessageFor` (mismo precedente que accept-invitation). `t` sigue
+  // siendo el de esta pantalla.
+  const tr = useT("companyAdmin");
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [properties, setProperties] = useState([]);
@@ -84,7 +91,7 @@ export default function PanelClient() {
         setEnd(data.range.end);
       }
     } catch (err) {
-      setError(err.message || t("unavailable"));
+      setError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setLoading(false);
     }

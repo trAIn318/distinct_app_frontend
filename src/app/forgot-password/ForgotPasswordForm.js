@@ -5,10 +5,21 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { requestPasswordResetApi, resetPasswordApi } from "../../lib/api";
 import { useT } from "../../i18n/client";
+import { errorMessageFor } from "../../lib/companyAdmin";
 import styles from "./page.module.css";
 
 export default function ForgotPasswordForm() {
   const t = useT("forgotPassword");
+  // `tr` traduce los ERRORES, y apunta al namespace `companyAdmin` porque
+  // es ahi donde viven las claves `errors.*` que devuelve
+  // `errorMessageFor` (mismo precedente que accept-invitation). `t` sigue
+  // siendo el de esta pantalla.
+  //
+  // Esta pantalla es PUBLICA, asi que el `safe` no es cosmetico: el backend
+  // se guarda de confirmar si una direccion existe, y pintar su texto crudo
+  // bastaria para romper esa garantia el dia que un mensaje nuevo mencione
+  // un correo. Ver la nota de `errorMessageFor` en lib/companyAdmin.js.
+  const tr = useT("companyAdmin");
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -44,7 +55,7 @@ export default function ForgotPasswordForm() {
       setStep("reset");
       setInfo(t("infoSent"));
     } catch (err) {
-      setError(err.message || t("errStart"));
+      setError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setLoading(false);
     }
@@ -58,7 +69,7 @@ export default function ForgotPasswordForm() {
       await requestPasswordResetApi(email.trim());
       setInfo(t("infoResent"));
     } catch (err) {
-      setError(err.message || t("errResend"));
+      setError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setLoading(false);
     }
@@ -93,7 +104,7 @@ export default function ForgotPasswordForm() {
       setInfo(t("infoUpdated"));
       setTimeout(() => router.push("/login"), 1200);
     } catch (err) {
-      setError(err.message || t("errReset"));
+      setError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setLoading(false);
     }

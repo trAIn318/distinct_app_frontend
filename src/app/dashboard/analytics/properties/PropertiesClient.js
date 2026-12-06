@@ -4,7 +4,8 @@
  * PropertiesClient — pantalla "Mis propiedades" (Dashboard Analítico).
  * Mismo patrón que AnalyticsUploadClient.js: guard de auth con
  * useEffect/router.replace, useT() por namespace, useState, try/catch con
- * err.message del backend como mensaje preferente.
+ * errorMessageFor(err, tr, { safe: true }) para los errores: el texto crudo
+ * del backend NO se pinta, porque esta escrito a mano en un solo idioma.
  *
  * Lista TODAS las propiedades (activas e inactivas) del alcance del usuario.
  * Permite: renombrar inline, activar/desactivar, y agregar una nueva
@@ -18,10 +19,16 @@ import { getProperties, createProperty, updateProperty } from "../../../../lib/a
 import { isAuthenticated } from "../../../../lib/session";
 import { deriveCompanies } from "../../../../lib/analytics";
 import { useT } from "../../../../i18n/client";
+import { errorMessageFor } from "../../../../lib/companyAdmin";
 import styles from "./page.module.css";
 
 export default function PropertiesClient() {
   const t = useT("analytics");
+  // `tr` traduce los ERRORES, y apunta al namespace `companyAdmin` porque
+  // es ahi donde viven las claves `errors.*` que devuelve
+  // `errorMessageFor` (mismo precedente que accept-invitation). `t` sigue
+  // siendo el de esta pantalla.
+  const tr = useT("companyAdmin");
   const router = useRouter();
   const [ready, setReady] = useState(false);
   const [properties, setProperties] = useState(null);
@@ -60,7 +67,7 @@ export default function PropertiesClient() {
       setListError(null);
       return list;
     } catch (err) {
-      setListError(err.message || t("unavailable"));
+      setListError(errorMessageFor(err, tr, { safe: true }));
       setProperties([]);
       return [];
     }
@@ -83,7 +90,7 @@ export default function PropertiesClient() {
       })
       .catch((err) => {
         if (!cancelled) {
-          setListError(err.message || t("unavailable"));
+          setListError(errorMessageFor(err, tr, { safe: true }));
           setProperties([]);
         }
       });
@@ -122,7 +129,7 @@ export default function PropertiesClient() {
       setEditingId(null);
       setEditName("");
     } catch (err) {
-      setRenameError(err.message || t("unavailable"));
+      setRenameError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setRenaming(false);
     }
@@ -136,7 +143,7 @@ export default function PropertiesClient() {
       await updateProperty(p.id, { active: !p.active });
       await loadProperties();
     } catch (err) {
-      setToggleError(err.message || t("unavailable"));
+      setToggleError(errorMessageFor(err, tr, { safe: true }));
       setToggleErrorId(p.id);
     } finally {
       setTogglingId(null);
@@ -157,7 +164,7 @@ export default function PropertiesClient() {
       setNewCurrency("USD");
       setNewCompId("");
     } catch (err) {
-      setCreateError(err.message || t("unavailable"));
+      setCreateError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setCreating(false);
     }

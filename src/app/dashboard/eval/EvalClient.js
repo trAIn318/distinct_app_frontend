@@ -6,7 +6,9 @@
  * Guard de autenticación y patrón de carga calcados de AccountClient
  * (src/app/account/AccountClient.js): isAuthenticated()/getCurrentUser() al
  * montar, router.replace("/login?next=...") si no hay sesión, useT() por
- * namespace, try/catch con err.message del backend como mensaje preferente.
+ * namespace, y try/catch que resuelve el error con
+ * errorMessageFor(err, tr, { safe: true }): el texto crudo del backend NO se
+ * pinta, porque esta escrito a mano en un solo idioma.
  *
  * Nombres de campo del backend: contrato real confirmado (Task 14, fix pass)
  * — getEvalCategories -> {categories:[{id,name,code}]}
@@ -37,6 +39,7 @@ import { isAuthenticated } from "../../../lib/session";
 import { isMultiSelect } from "../../../lib/eval";
 import Donut from "../../../components/Donut";
 import { useT } from "../../../i18n/client";
+import { errorMessageFor } from "../../../lib/companyAdmin";
 import styles from "./page.module.css";
 
 // ── Extracción defensiva de campos (ver nota de cabecera) ──────────────────
@@ -136,6 +139,11 @@ function formatAnswerValue(value, questions) {
 
 export default function EvalClient() {
   const t = useT("eval");
+  // `tr` traduce los ERRORES, y apunta al namespace `companyAdmin` porque
+  // es ahi donde viven las claves `errors.*` que devuelve
+  // `errorMessageFor` (mismo precedente que accept-invitation). `t` sigue
+  // siendo el de esta pantalla.
+  const tr = useT("companyAdmin");
   const router = useRouter();
   const [ready, setReady] = useState(false);
 
@@ -191,7 +199,7 @@ export default function EvalClient() {
       })
       .catch((err) => {
         if (cancelled) return;
-        setCategoriesError(err.message || t("unavailable"));
+        setCategoriesError(errorMessageFor(err, tr, { safe: true }));
         setCategories([]);
       });
     return () => {
@@ -228,7 +236,7 @@ export default function EvalClient() {
               const s = await getEvalStatus(id);
               return [id, statusFields(s)];
             } catch (err) {
-              return [id, { error: err.message || t("unavailable") }];
+              return [id, { error: errorMessageFor(err, tr, { safe: true }) }];
             }
           })
         );
@@ -238,7 +246,7 @@ export default function EvalClient() {
       })
       .catch((err) => {
         if (cancelled) return;
-        setCoursesError(err.message || t("unavailable"));
+        setCoursesError(errorMessageFor(err, tr, { safe: true }));
         setCourses([]);
       });
     return () => {
@@ -261,7 +269,7 @@ export default function EvalClient() {
       })
       .catch((err) => {
         if (cancelled) return;
-        setHistoryError(err.message || t("unavailable"));
+        setHistoryError(errorMessageFor(err, tr, { safe: true }));
         setHistory([]);
       });
     return () => {
@@ -288,7 +296,7 @@ export default function EvalClient() {
       setGradeError(null);
       setStep("quiz");
     } catch (err) {
-      setBeginError(err.message || t("unavailable"));
+      setBeginError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setBeginningId(null);
     }
@@ -326,7 +334,7 @@ export default function EvalClient() {
       setSaveError(null);
       setStep("results");
     } catch (err) {
-      setGradeError(err.message || t("unavailable"));
+      setGradeError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setGrading(false);
     }
@@ -340,7 +348,7 @@ export default function EvalClient() {
       setJustSaved(true);
       setStep("history");
     } catch (err) {
-      setSaveError(err.message || t("unavailable"));
+      setSaveError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       setSaving(false);
     }

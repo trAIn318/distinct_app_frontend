@@ -72,6 +72,8 @@ describe("registro cuando el codigo no se pudo enviar", () => {
     ).not.toBeInTheDocument();
   });
 
+  // Igual que en el login: antes se afirmaba el texto literal del backend, que
+  // era la fuga. El caso sigue teniendo su propio mensaje, ahora traducido.
   it("otro error de registro sigue mostrando su propio mensaje", async () => {
     registerApi.mockRejectedValue(
       errorConEstado("Username already taken.", 409),
@@ -79,8 +81,13 @@ describe("registro cuando el codigo no se pudo enviar", () => {
     render(<RegisterForm />);
     llenarYEnviar();
     await waitFor(() =>
-      expect(screen.getByText("Username already taken.")).toBeInTheDocument()
+      expect(
+        screen.getByText(en.companyAdmin.errors.usernameTaken)
+      ).toBeInTheDocument()
     );
+    expect(
+      screen.queryByText("Username already taken.")
+    ).not.toBeInTheDocument();
     expect(
       screen.queryByText(en.register.errEmailNotSent)
     ).not.toBeInTheDocument();

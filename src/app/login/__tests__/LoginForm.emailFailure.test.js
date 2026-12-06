@@ -83,13 +83,21 @@ describe("login cuando el codigo no se pudo enviar", () => {
     expect(saveSession).not.toHaveBeenCalled();
   });
 
+  // Antes esta prueba afirmaba que la pantalla pintaba "Invalid credentials."
+  // tal cual. Eso era justo la fuga: la frase la escribe el backend en ingles
+  // y se veia igual con la interfaz en espanol. Sigue teniendo su propio
+  // mensaje -no cae en el del correo ni en el generico-, pero ahora el mensaje
+  // es la clave traducida.
   it("un 401 de credenciales sigue mostrando su propio mensaje", async () => {
     loginApi.mockRejectedValue(errorConEstado("Invalid credentials.", 401));
     render(<LoginForm />);
     enviar();
     await waitFor(() =>
-      expect(screen.getByText("Invalid credentials.")).toBeInTheDocument()
+      expect(
+        screen.getByText(en.companyAdmin.errors.invalidCredentials)
+      ).toBeInTheDocument()
     );
+    expect(screen.queryByText("Invalid credentials.")).not.toBeInTheDocument();
     expect(
       screen.queryByText(en.login.errEmailNotSent)
     ).not.toBeInTheDocument();

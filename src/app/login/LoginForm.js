@@ -7,10 +7,21 @@ import { loginApi, verifyLoginOtpApi, warmBackend } from "../../lib/api";
 import { saveSession } from "../../lib/session";
 import { loadServerPreferences } from "../../lib/preferences";
 import { useT } from "../../i18n/client";
+import { errorMessageFor } from "../../lib/companyAdmin";
 import styles from "./page.module.css";
 
 export default function LoginForm() {
   const t = useT("login");
+  // `tr` traduce los ERRORES, y apunta al namespace `companyAdmin` porque
+  // es ahi donde viven las claves `errors.*` que devuelve
+  // `errorMessageFor` (mismo precedente que accept-invitation). `t` sigue
+  // siendo el de esta pantalla.
+  //
+  // Esta pantalla es PUBLICA, asi que el `safe` no es cosmetico: el backend
+  // se guarda de confirmar si una direccion existe, y pintar su texto crudo
+  // bastaria para romper esa garantia el dia que un mensaje nuevo mencione
+  // un correo. Ver la nota de `errorMessageFor` en lib/companyAdmin.js.
+  const tr = useT("companyAdmin");
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams?.get("next") || "/";
@@ -97,7 +108,7 @@ export default function LoginForm() {
       setError(
         err?.status === 502
           ? t("errEmailNotSent")
-          : err.message || t("errInvalid")
+          : errorMessageFor(err, tr, { safe: true })
       );
     } finally {
       clearTimeout(wakingTimer);
@@ -125,7 +136,7 @@ export default function LoginForm() {
       }
       setError(t("errUnexpected"));
     } catch (err) {
-      setError(err.message || t("errOtp"));
+      setError(errorMessageFor(err, tr, { safe: true }));
     } finally {
       clearTimeout(wakingTimer);
       setWaking(false);
