@@ -2,10 +2,13 @@ import TrainingClient from "./TrainingClient";
 import { getT } from "../../../../i18n/server";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Courses for your team | Distinct Hospitality Solutions",
-  description: "Choose a course and enroll several people on your team at once.",
-};
+export async function generateMetadata() {
+  const t = await getT("training");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function TrainingPage() {
   const t = await getT("training");

@@ -3,10 +3,13 @@ import ForgotPasswordForm from "./ForgotPasswordForm";
 import { getT } from "../../i18n/server";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Reset Password | Distinct Hospitality Solutions",
-  description: "Reset the password for your Distinct account.",
-};
+export async function generateMetadata() {
+  const t = await getT("forgotPassword");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function ForgotPasswordPage() {
   const t = await getT("forgotPassword");

@@ -2,10 +2,13 @@ import PayClient from "./PayClient";
 import { getT } from "../../../i18n/server";
 import styles from "./PayClient.module.css";
 
-export const metadata = {
-  title: "Billing | Distinct Hospitality Solutions",
-  description: "Your plan, your payments and your seats.",
-};
+export async function generateMetadata() {
+  const t = await getT("pay");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function PayPage({ searchParams }) {
   const t = await getT("pay");

@@ -2,10 +2,13 @@ import AccountClient from "./AccountClient";
 import { getT } from "../../i18n/server";
 import styles from "./account.module.css";
 
-export const metadata = {
-  title: "My Account | Distinct Hospitality Solutions",
-  description: "Manage your Distinct account and personal data.",
-};
+export async function generateMetadata() {
+  const t = await getT("account");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function AccountPage() {
   const t = await getT("account");

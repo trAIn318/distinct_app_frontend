@@ -2,10 +2,13 @@ import ImportMembersClient from "./ImportMembersClient";
 import { getT } from "../../../../i18n/server";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Upload a file | Distinct Hospitality Solutions",
-  description: "Add several people to your team at once with a .csv file.",
-};
+export async function generateMetadata() {
+  const t = await getT("companyAdmin");
+  return {
+    title: `${t("importMetaTitle")} | Distinct Hospitality Solutions`,
+    description: t("importMetaDescription"),
+  };
+}
 
 export default async function ImportMembersPage() {
   const t = await getT("companyAdmin");

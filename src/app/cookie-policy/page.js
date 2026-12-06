@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { getFormPolicy } from "../../lib/api";
 import styles from "../privacy-policy/page.module.css";
+import { getT } from "../../i18n/server";
 
-export const metadata = {
-  title: "Cookie Policy | Distinct Hospitality Solutions",
-  description:
-    "How Distinct Hospitality Solutions uses cookies — compliant with Colombia's Ley 1581/2012 and applicable US privacy laws (CCPA).",
-};
+export async function generateMetadata() {
+  const t = await getT("footer");
+  return {
+    title: `${t("cookieMetaTitle")} | Distinct Hospitality Solutions`,
+    description: t("cookieMetaDescription"),
+  };
+}
 
 export default async function CookiePolicy() {
   const policy = await getFormPolicy("cookie").catch(() => null);

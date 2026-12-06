@@ -6,11 +6,13 @@ import CoursesExplorer from "../../components/CoursesExplorer";
 import Reveal from "../../components/Reveal";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Courses | Distinct Hospitality Solutions",
-  description:
-    "Role-specific hospitality training built by industry experts. Front Desk, Bartending, Housekeeping, Food Safety, and more.",
-};
+export async function generateMetadata() {
+  const t = await getT("coursesPage");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function CoursesPage() {
   const t = await getT("coursesPage");

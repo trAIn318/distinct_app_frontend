@@ -2,10 +2,13 @@ import Link from "next/link";
 import { getT } from "../../i18n/server";
 import styles from "./coming-soon.module.css";
 
-export const metadata = {
-  title: "Coming soon | Distinct Hospitality Solutions",
-  description: "This section is under construction.",
-};
+export async function generateMetadata() {
+  const t = await getT("comingSoon");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function ComingSoonPage() {
   const t = await getT("comingSoon");

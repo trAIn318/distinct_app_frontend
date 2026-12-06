@@ -2,10 +2,13 @@ import EvalClient from "./EvalClient";
 import { getT } from "../../../i18n/server";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Evaluations | Distinct Hospitality Solutions",
-  description: "Take and review your training evaluations.",
-};
+export async function generateMetadata() {
+  const t = await getT("eval");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function EvalPage() {
   const t = await getT("eval");

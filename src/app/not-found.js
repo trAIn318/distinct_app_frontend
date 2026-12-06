@@ -7,11 +7,14 @@ import { getT } from "../i18n/server";
  * una pantalla en blanco sin marca ni salida: quien llegaba por un enlace roto
  * se iba del sitio. Enlaza al inicio y al centro de white papers.
  */
-export const metadata = {
-  title: "Page not found | Distinct Hospitality Solutions",
-  // Un 404 indexado compite con las páginas reales en los resultados.
-  robots: { index: false, follow: true },
-};
+export async function generateMetadata() {
+  const t = await getT("notFound");
+  return {
+    title: `${t("title")} | Distinct Hospitality Solutions`,
+    // Un 404 indexado compite con las páginas reales en los resultados.
+    robots: { index: false, follow: true },
+  };
+}
 
 export default async function NotFound() {
   const t = await getT("notFound");

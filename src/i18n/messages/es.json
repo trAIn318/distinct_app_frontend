@@ -54,7 +54,8 @@
     "body": "Distinct capacita a tu equipo, mide lo que importa y convierte el desempeño del personal en ingresos medibles — en cada turno, cada propiedad y cada mercado.",
     "getStarted": "Comienza Ahora",
     "meetAria": "Conoce a ARIA",
-    "accessMoodle": "Ir a Entrenar"
+    "accessMoodle": "Ir a Entrenar",
+    "metaDescription": "La plataforma de IA creada para la hospitalidad"
   },
   "valueProp": {
     "titlePre": "Convierte la Capacitación de tu Equipo en Crecimiento",
@@ -152,7 +153,11 @@
     "contact": "Contacto:",
     "location": "Ubicación: Con sede en Miami, FL. Operando en EE. UU., Latinoamérica y el Sudeste Asiático.",
     "response": "Tiempo de respuesta: Respondemos todas las consultas en menos de 24 horas.",
-    "copyright": "© 2026 Distinct Luxury Hospitality LLC d/b/a Distinct Hospitality Solutions. Todos los derechos reservados."
+    "copyright": "© 2026 Distinct Luxury Hospitality LLC d/b/a Distinct Hospitality Solutions. Todos los derechos reservados.",
+    "cookieMetaTitle": "Política de cookies",
+    "cookieMetaDescription": "Cómo Distinct Hospitality Solutions usa las cookies — en cumplimiento de la Ley 1581 de 2012 de Colombia y de las leyes de privacidad aplicables de EE. UU. (CCPA).",
+    "privacyMetaTitle": "Política de privacidad",
+    "privacyMetaDescription": "Política de tratamiento de datos de Distinct Hospitality Solutions — en cumplimiento de la Ley 1581 de 2012 de Colombia (Habeas Data) y de las leyes de privacidad aplicables de EE. UU. (CCPA)."
   },
   "card": {
     "viewMore": "Ver Más",
@@ -171,7 +176,9 @@
     "subtitle": "Programas de hospitalidad específicos por rol, multilingües, listos para tu equipo. Explora el catálogo o entra directo a tu entrenamiento si ya estás inscrito.",
     "accessMoodle": "Ir a Entrenar",
     "empty": "El catálogo se está actualizando. Vuelve pronto o contáctanos directamente.",
-    "allCourses": "Todos los Cursos"
+    "allCourses": "Todos los Cursos",
+    "metaTitle": "Cursos",
+    "metaDescription": "Formación en hospitalidad por rol, creada por expertos de la industria. Recepción, bartender, housekeeping, inocuidad alimentaria y más."
   },
   "courseDetail": {
     "breadcrumb": "← Todos los Cursos",
@@ -206,7 +213,9 @@
     "errEmailNotSent": "No pudimos enviarte el código de verificación. Vuelve a intentarlo en unos minutos.",
     "errUnexpected": "No pudimos iniciar tu sesión. Inténtalo de nuevo.",
     "errCode": "Ingresa el código de 6 dígitos de tu correo.",
-    "errOtp": "Código inválido o expirado."
+    "errOtp": "Código inválido o expirado.",
+    "metaTitle": "Iniciar sesión",
+    "metaDescription": "Inicia sesión en tu cuenta de Distinct."
   },
   "forgotPassword": {
     "eyebrow": "Cuenta",
@@ -236,7 +245,9 @@
     "errCode": "Ingresa el código de 6 dígitos de tu correo.",
     "errPasswordLen": "Tu nueva contraseña debe tener al menos 8 caracteres.",
     "errPasswordMatch": "Las contraseñas no coinciden.",
-    "errReset": "No pudimos restablecer la contraseña."
+    "errReset": "No pudimos restablecer la contraseña.",
+    "metaTitle": "Restablecer contraseña",
+    "metaDescription": "Restablece la contraseña de tu cuenta de Distinct."
   },
   "register": {
     "eyebrow": "Cuenta",
@@ -277,7 +288,9 @@
     "errRegister": "No se pudo completar el registro.",
     "errEmailNotSent": "No pudimos enviarte el código de verificación. Vuelve a intentarlo en unos minutos.",
     "errVerify": "No pudimos verificar tu código.",
-    "errResend": "No se pudo reenviar el código."
+    "errResend": "No se pudo reenviar el código.",
+    "metaTitle": "Crear cuenta",
+    "metaDescription": "Crea tu cuenta de Distinct."
   },
   "account": {
     "eyebrow": "Cuenta",
@@ -306,7 +319,9 @@
     "deleteLoading": "Eliminando…",
     "errExport": "No pudimos exportar tus datos.",
     "errPassword": "Confirma tu contraseña para continuar.",
-    "errDelete": "No pudimos eliminar tu cuenta."
+    "errDelete": "No pudimos eliminar tu cuenta.",
+    "metaTitle": "Mi cuenta",
+    "metaDescription": "Administra tu cuenta de Distinct y tus datos personales."
   },
   "dashboard": {
     "eyebrow": "Tu formación",
@@ -326,13 +341,16 @@
     "eyebrow": "Próximamente",
     "title": "En construcción",
     "copy": "Esta sección aún no está lista. La estamos construyendo — vuelve pronto.",
-    "back": "Volver al tablero"
+    "back": "Volver al tablero",
+    "metaTitle": "Próximamente",
+    "metaDescription": "Esta sección está en construcción."
   },
   "moodleLaunch": {
     "loading": "Iniciando tu sesión…",
     "error": "No pudimos iniciar tu sesión. Inténtalo de nuevo.",
     "openManually": "Abrir el curso",
-    "back": "Volver al inicio"
+    "back": "Volver al inicio",
+    "metaTitle": "Redirigiendo…"
   },
   "cookieBanner": {
     "aria": "Consentimiento de cookies",
@@ -402,7 +420,9 @@
     "missionP1": "Distinct no reemplaza a tu equipo. Trabaja en su nombre — constantemente. Somos el operador silencioso que funciona por ti, las 24 horas, para que tu gente se concentre en lo que solo los humanos pueden hacer: hacer sentir algo a los huéspedes.",
     "missionP2": "Nuestra misión fundacional es hacer crecer la fuerza laboral de la hospitalidad y darle más propósito a sus carreras. No reemplazar trabajadores con IA. Hacer que cada trabajador sea mejor en lo que hace — y visible por el valor que crea.",
     "marketsTitle": "Dónde Operamos.",
-    "marketsBody": "Con sede en Miami. Operando en EE. UU., Latinoamérica y el Sudeste Asiático. Construido para hoteles de lujo y boutique, restaurantes, clubes privados, propiedades residenciales y clientes privados de alto patrimonio. Expandiéndonos a comedores corporativos, hospitalidad en transporte, academias J1 y mercados estacionales."
+    "marketsBody": "Con sede en Miami. Operando en EE. UU., Latinoamérica y el Sudeste Asiático. Construido para hoteles de lujo y boutique, restaurantes, clubes privados, propiedades residenciales y clientes privados de alto patrimonio. Expandiéndonos a comedores corporativos, hospitalidad en transporte, academias J1 y mercados estacionales.",
+    "metaTitle": "Nosotros",
+    "metaDescription": "Construimos Distinct porque vivimos el problema."
   },
   "eval": {
     "title": "Evaluaciones",
@@ -432,7 +452,9 @@
     "unavailable": "Esta evaluación no está disponible en este momento",
     "loading": "Cargando…",
     "back": "Atrás",
-    "noHistory": "Aún no has realizado ninguna evaluación."
+    "noHistory": "Aún no has realizado ninguna evaluación.",
+    "metaTitle": "Evaluaciones",
+    "metaDescription": "Presenta y revisa tus evaluaciones de formación."
   },
   "analytics": {
     "backToPanel": "Volver al panel",
@@ -506,7 +528,13 @@
     "locationCol": "Sede",
     "shareCol": "Participación del total",
     "totalLabel": "TOTAL",
-    "downloadLocationCsv": "Descargar por sede"
+    "downloadLocationCsv": "Descargar por sede",
+    "metaTitle": "Panel de ventas",
+    "metaDescription": "Panel de analítica de ventas.",
+    "propertiesMetaTitle": "Mis propiedades",
+    "propertiesMetaDescription": "Administra tus propiedades.",
+    "uploadMetaTitle": "Carga de ventas",
+    "uploadMetaDescription": "Sube tu exportación de ventas de Toast y administra tus propiedades."
   },
   "companyAdmin": {
     "accept": {
@@ -703,7 +731,13 @@
         "empty": "Ese archivo está vacío.",
         "tooBig": "Ese archivo es muy grande. El límite es {maxKb} KB."
       }
-    }
+    },
+    "acceptMetaTitle": "Activa tu cuenta",
+    "acceptMetaDescription": "Activa la cuenta a la que te invitaron.",
+    "importMetaTitle": "Sube un archivo",
+    "importMetaDescription": "Agrega a varias personas a tu equipo a la vez con un archivo .csv.",
+    "metaTitle": "Tu equipo",
+    "metaDescription": "Agrega y administra a las personas de tu equipo."
   },
   "insights": {
     "label": "Distinct Insights",
@@ -728,7 +762,9 @@
     "categoryLabel": "Categoría",
     "categoryIntro": "Papers clasificados en este tema.",
     "bookDemo": "Agendar una demo",
-    "bookDemoSupport": "Mira cómo funciona Distinct en tu propiedad."
+    "bookDemoSupport": "Mira cómo funciona Distinct en tu propiedad.",
+    "metaTitle": "White papers e investigación para líderes de hospitalidad",
+    "metaDescription": "Investigación y punto de vista de Distinct Hospitality Solutions sobre inteligencia de talento, formación y tecnología en hospitalidad."
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -897,7 +933,9 @@
       "errUnknown": "Moodle no reporta estos cursos, así que no se pueden incluir: {courses}.",
       "errSave": "No pudimos guardar el catálogo. Inténtalo de nuevo.",
       "errForbidden": "Tu cuenta no puede cambiar el catálogo."
-    }
+    },
+    "metaTitle": "Facturación",
+    "metaDescription": "Tu plan, tus pagos y tus cupos."
   },
   "training": {
     "pageTitle": "Cursos para tu equipo",
@@ -1019,6 +1057,8 @@
       "moodle_no_creo_la_cuenta": "No se pudo crear la cuenta.",
       "moodle_acepto_pero_sigue_activa": "El cambio fue aceptado pero la persona sigue con acceso.",
       "otro": "La plataforma rechazó este caso."
-    }
+    },
+    "metaTitle": "Cursos para tu equipo",
+    "metaDescription": "Elige un curso e inscribe a varias personas de tu equipo a la vez."
   }
 }

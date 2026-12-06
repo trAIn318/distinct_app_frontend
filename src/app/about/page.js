@@ -3,10 +3,13 @@ import TeamCard from "../../components/TeamCard";
 import Reveal from "../../components/Reveal";
 import { getT } from "../../i18n/server";
 
-export const metadata = {
-  title: "About | Distinct Hospitality Solutions",
-  description: "We Built Distinct Because We Lived the Problem.",
-};
+export async function generateMetadata() {
+  const t = await getT("aboutPage");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function About() {
   const t = await getT("aboutPage");

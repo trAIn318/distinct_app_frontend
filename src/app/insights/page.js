@@ -6,23 +6,25 @@ import { getAllCategories, getAllPapers } from "../../lib/insights";
 import OrganizationSchema from "../../components/OrganizationSchema";
 import { SITE_URL } from "../../lib/insightsSeo";
 
-const DESCRIPCION =
-  "Research and point of view from Distinct Hospitality Solutions on workforce intelligence, training and technology in hospitality.";
-
-export const metadata = {
-  title: "White Papers and Research for Hospitality Leaders | Distinct",
-  description: DESCRIPCION,
-  alternates: {
-    canonical: `${SITE_URL}/insights`,
-    types: { "application/rss+xml": `${SITE_URL}/insights/feed.xml` },
-  },
-  openGraph: {
-    title: "Distinct Insights",
-    description: DESCRIPCION,
-    url: `${SITE_URL}/insights`,
-    type: "website",
-  },
-};
+export async function generateMetadata() {
+  const t = await getT("insights");
+  // La descripción es la misma para el buscador y para Open Graph.
+  const descripcion = t("metaDescription");
+  return {
+    title: `${t("metaTitle")} | Distinct`,
+    description: descripcion,
+    alternates: {
+      canonical: `${SITE_URL}/insights`,
+      types: { "application/rss+xml": `${SITE_URL}/insights/feed.xml` },
+    },
+    openGraph: {
+      title: "Distinct Insights",
+      description: descripcion,
+      url: `${SITE_URL}/insights`,
+      type: "website",
+    },
+  };
+}
 
 export default async function InsightsHub() {
   const t = await getT("insights");

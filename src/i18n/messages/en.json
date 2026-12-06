@@ -54,7 +54,8 @@
     "body": "Distinct trains your team, tracks what matters, and turns staff performance into measurable revenue — across every shift, every property, every market.",
     "getStarted": "Get Started",
     "meetAria": "Meet ARIA",
-    "accessMoodle": "Go to Training"
+    "accessMoodle": "Go to Training",
+    "metaDescription": "The AI Platform Built for Hospitality"
   },
   "valueProp": {
     "titlePre": "Turn Staff Training Into",
@@ -152,7 +153,11 @@
     "contact": "Contact:",
     "location": "Location: Based in Miami, FL. Operating across the USA, Latin America, and Southeast Asia.",
     "response": "Response time: We respond to all inquiries within 24 hours.",
-    "copyright": "© 2026 Distinct Luxury Hospitality LLC d/b/a Distinct Hospitality Solutions. All rights reserved."
+    "copyright": "© 2026 Distinct Luxury Hospitality LLC d/b/a Distinct Hospitality Solutions. All rights reserved.",
+    "cookieMetaTitle": "Cookie Policy",
+    "cookieMetaDescription": "How Distinct Hospitality Solutions uses cookies — compliant with Colombia's Ley 1581/2012 and applicable US privacy laws (CCPA).",
+    "privacyMetaTitle": "Privacy Policy",
+    "privacyMetaDescription": "Data Processing Policy for Distinct Hospitality Solutions — compliant with Colombia's Ley 1581/2012 (Habeas Data) and applicable US privacy laws (CCPA)."
   },
   "card": {
     "viewMore": "View More",
@@ -171,7 +176,9 @@
     "subtitle": "Role-specific hospitality programs, multilingual, ready for your team. Browse the catalog or jump straight into your training if you're already enrolled.",
     "accessMoodle": "Go to Training",
     "empty": "The catalog is being updated. Please check back soon, or contact us directly.",
-    "allCourses": "All Courses"
+    "allCourses": "All Courses",
+    "metaTitle": "Courses",
+    "metaDescription": "Role-specific hospitality training built by industry experts. Front Desk, Bartending, Housekeeping, Food Safety, and more."
   },
   "courseDetail": {
     "breadcrumb": "← All Courses",
@@ -206,7 +213,9 @@
     "errEmailNotSent": "We couldn't send your verification code. Please try again in a few minutes.",
     "errUnexpected": "We couldn't sign you in. Please try again.",
     "errCode": "Enter the 6-digit code from your email.",
-    "errOtp": "Invalid or expired code."
+    "errOtp": "Invalid or expired code.",
+    "metaTitle": "Sign In",
+    "metaDescription": "Sign in to your Distinct account."
   },
   "forgotPassword": {
     "eyebrow": "Account",
@@ -236,7 +245,9 @@
     "errCode": "Enter the 6-digit code from your email.",
     "errPasswordLen": "Your new password must be at least 8 characters.",
     "errPasswordMatch": "The passwords do not match.",
-    "errReset": "Could not reset password."
+    "errReset": "Could not reset password.",
+    "metaTitle": "Reset Password",
+    "metaDescription": "Reset the password for your Distinct account."
   },
   "register": {
     "eyebrow": "Account",
@@ -277,7 +288,9 @@
     "errRegister": "Registration failed.",
     "errEmailNotSent": "We couldn't send your verification code. Please try again in a few minutes.",
     "errVerify": "Could not verify your code.",
-    "errResend": "Could not resend the code."
+    "errResend": "Could not resend the code.",
+    "metaTitle": "Sign Up",
+    "metaDescription": "Create your Distinct account."
   },
   "account": {
     "eyebrow": "Account",
@@ -306,7 +319,9 @@
     "deleteLoading": "Deleting…",
     "errExport": "Could not export your data.",
     "errPassword": "Please confirm your password to continue.",
-    "errDelete": "Could not delete your account."
+    "errDelete": "Could not delete your account.",
+    "metaTitle": "My Account",
+    "metaDescription": "Manage your Distinct account and personal data."
   },
   "dashboard": {
     "eyebrow": "Your training",
@@ -326,13 +341,16 @@
     "eyebrow": "Coming soon",
     "title": "Under construction",
     "copy": "This section isn't ready yet. We're building it — please check back soon.",
-    "back": "Back to dashboard"
+    "back": "Back to dashboard",
+    "metaTitle": "Coming soon",
+    "metaDescription": "This section is under construction."
   },
   "moodleLaunch": {
     "loading": "Signing you in…",
     "error": "We couldn't start your session. Please try again.",
     "openManually": "Open the course",
-    "back": "Back to home"
+    "back": "Back to home",
+    "metaTitle": "Redirecting…"
   },
   "cookieBanner": {
     "aria": "Cookie consent",
@@ -402,7 +420,9 @@
     "missionP1": "Distinct doesn't replace your team. It works on their behalf — constantly. We are the silent operator running on your behalf, around the clock, so your people can focus on what only humans can do: making guests feel something.",
     "missionP2": "Our founding mission is to grow the hospitality workforce and make careers more purposeful. Not to replace workers with AI. To make every worker better at what they do — and visible for the value they create.",
     "marketsTitle": "Where We Operate.",
-    "marketsBody": "Based in Miami. Operating across the USA, Latin America, and Southeast Asia. Built for luxury and boutique hotels, restaurants, private clubs, residential properties, and HNW private clients. Expanding into corporate dining, transportation hospitality, J1 academies, and seasonal markets."
+    "marketsBody": "Based in Miami. Operating across the USA, Latin America, and Southeast Asia. Built for luxury and boutique hotels, restaurants, private clubs, residential properties, and HNW private clients. Expanding into corporate dining, transportation hospitality, J1 academies, and seasonal markets.",
+    "metaTitle": "About",
+    "metaDescription": "We Built Distinct Because We Lived the Problem."
   },
   "eval": {
     "title": "Evaluations",
@@ -432,7 +452,9 @@
     "unavailable": "This evaluation is currently unavailable",
     "loading": "Loading…",
     "back": "Back",
-    "noHistory": "You haven't taken any evaluations yet."
+    "noHistory": "You haven't taken any evaluations yet.",
+    "metaTitle": "Evaluations",
+    "metaDescription": "Take and review your training evaluations."
   },
   "analytics": {
     "backToPanel": "Back to dashboard",
@@ -506,7 +528,13 @@
     "locationCol": "Location",
     "shareCol": "Share of total",
     "totalLabel": "TOTAL",
-    "downloadLocationCsv": "Download by location"
+    "downloadLocationCsv": "Download by location",
+    "metaTitle": "Sales dashboard",
+    "metaDescription": "Sales analytics dashboard.",
+    "propertiesMetaTitle": "My properties",
+    "propertiesMetaDescription": "Manage your properties.",
+    "uploadMetaTitle": "Sales upload",
+    "uploadMetaDescription": "Upload your Toast sales export and manage your properties."
   },
   "companyAdmin": {
     "accept": {
@@ -703,7 +731,13 @@
         "empty": "That file is empty.",
         "tooBig": "That file is too large. The limit is {maxKb} KB."
       }
-    }
+    },
+    "acceptMetaTitle": "Activate your account",
+    "acceptMetaDescription": "Activate the account you were invited to.",
+    "importMetaTitle": "Upload a file",
+    "importMetaDescription": "Add several people to your team at once with a .csv file.",
+    "metaTitle": "Your team",
+    "metaDescription": "Add and manage the people on your team."
   },
   "insights": {
     "label": "Distinct Insights",
@@ -728,7 +762,9 @@
     "categoryLabel": "Category",
     "categoryIntro": "Papers filed under this topic.",
     "bookDemo": "Book a demo",
-    "bookDemoSupport": "See how Distinct works for your property."
+    "bookDemoSupport": "See how Distinct works for your property.",
+    "metaTitle": "White Papers and Research for Hospitality Leaders",
+    "metaDescription": "Research and point of view from Distinct Hospitality Solutions on workforce intelligence, training and technology in hospitality."
   },
   "notFound": {
     "title": "Page not found",
@@ -897,7 +933,9 @@
       "errUnknown": "Moodle does not report these courses, so they cannot be included: {courses}.",
       "errSave": "We could not save the catalog. Try again.",
       "errForbidden": "Your account cannot change the catalog."
-    }
+    },
+    "metaTitle": "Billing",
+    "metaDescription": "Your plan, your payments and your seats."
   },
   "training": {
     "pageTitle": "Courses for your team",
@@ -1019,6 +1057,8 @@
       "moodle_no_creo_la_cuenta": "The account could not be created.",
       "moodle_acepto_pero_sigue_activa": "The change was accepted but the person still has access.",
       "otro": "The platform rejected this one."
-    }
+    },
+    "metaTitle": "Courses for your team",
+    "metaDescription": "Choose a course and enroll several people on your team at once."
   }
 }

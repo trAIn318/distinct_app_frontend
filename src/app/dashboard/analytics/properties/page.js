@@ -2,10 +2,13 @@ import PropertiesClient from "./PropertiesClient";
 import { getT } from "../../../../i18n/server";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "My properties | Distinct Hospitality Solutions",
-  description: "Manage your properties.",
-};
+export async function generateMetadata() {
+  const t = await getT("analytics");
+  return {
+    title: `${t("propertiesMetaTitle")} | Distinct Hospitality Solutions`,
+    description: t("propertiesMetaDescription"),
+  };
+}
 
 export default async function PropertiesPage() {
   const t = await getT("analytics");

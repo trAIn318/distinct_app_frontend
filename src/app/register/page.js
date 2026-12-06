@@ -3,10 +3,13 @@ import { getActivePolicy } from "../../lib/api";
 import { getT } from "../../i18n/server";
 import styles from "../login/page.module.css";
 
-export const metadata = {
-  title: "Sign Up | Distinct Hospitality Solutions",
-  description: "Create your Distinct account.",
-};
+export async function generateMetadata() {
+  const t = await getT("register");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function RegisterPage() {
   const t = await getT("register");

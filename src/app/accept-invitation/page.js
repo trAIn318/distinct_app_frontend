@@ -4,10 +4,13 @@ import AcceptInvitationClient from "./AcceptInvitationClient";
 import { getT } from "../../i18n/server";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Activate your account | Distinct Hospitality Solutions",
-  description: "Activate the account you were invited to.",
-};
+export async function generateMetadata() {
+  const t = await getT("companyAdmin");
+  return {
+    title: `${t("acceptMetaTitle")} | Distinct Hospitality Solutions`,
+    description: t("acceptMetaDescription"),
+  };
+}
 
 export default async function AcceptInvitationPage() {
   const t = await getT("companyAdmin");

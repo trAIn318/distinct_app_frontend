@@ -1,11 +1,14 @@
 import { getActivePolicy } from "../../lib/api";
 import styles from "./page.module.css";
+import { getT } from "../../i18n/server";
 
-export const metadata = {
-  title: "Privacy Policy | Distinct Hospitality Solutions",
-  description:
-    "Data Processing Policy for Distinct Hospitality Solutions — compliant with Colombia's Ley 1581/2012 (Habeas Data) and applicable US privacy laws (CCPA).",
-};
+export async function generateMetadata() {
+  const t = await getT("footer");
+  return {
+    title: `${t("privacyMetaTitle")} | Distinct Hospitality Solutions`,
+    description: t("privacyMetaDescription"),
+  };
+}
 
 export default async function PrivacyPolicy() {
   const policy = await getActivePolicy().catch(() => null);

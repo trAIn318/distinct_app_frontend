@@ -2,10 +2,13 @@ import AdminCompanyClient from "./AdminCompanyClient";
 import { getT } from "../../../i18n/server";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Your team | Distinct Hospitality Solutions",
-  description: "Add and manage the people on your team.",
-};
+export async function generateMetadata() {
+  const t = await getT("companyAdmin");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function AdminCompanyPage() {
   const t = await getT("companyAdmin");

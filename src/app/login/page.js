@@ -3,10 +3,13 @@ import LoginForm from "./LoginForm";
 import { getT } from "../../i18n/server";
 import styles from "./page.module.css";
 
-export const metadata = {
-  title: "Sign In | Distinct Hospitality Solutions",
-  description: "Sign in to your Distinct account.",
-};
+export async function generateMetadata() {
+  const t = await getT("login");
+  return {
+    title: `${t("metaTitle")} | Distinct Hospitality Solutions`,
+    description: t("metaDescription"),
+  };
+}
 
 export default async function LoginPage() {
   const t = await getT("login");
