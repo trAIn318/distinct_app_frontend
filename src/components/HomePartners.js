@@ -50,7 +50,7 @@ export default async function HomePartners() {
                 {logo ? (
                   <img
                     src={logo}
-                    alt={`${p.partner_name} logo`}
+                    alt={t("logoAlt", { name: p.partner_name })}
                     className={styles.logo}
                     loading="lazy"
                   />

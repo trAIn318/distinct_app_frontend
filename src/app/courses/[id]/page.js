@@ -151,7 +151,7 @@ export default async function CourseDetailPage({ params }) {
             <div className={styles.videoWrapper}>
               <iframe
                 src={videoEmbed}
-                title={`${course.title} — Preview`}
+                title={t("previewTitle", { title: displayTitle })}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className={styles.videoFrame}

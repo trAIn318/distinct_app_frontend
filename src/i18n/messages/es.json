@@ -97,7 +97,9 @@
     "title": "Voces desde la Operación",
     "previous": "Testimonio anterior",
     "next": "Testimonio siguiente",
-    "selector": "Selector de testimonios"
+    "selector": "Selector de testimonios",
+    "rating": "Calificación: {n} de 5",
+    "showTestimonial": "Ver testimonio {n}"
   },
   "platform": {
     "eyebrow": "DE MIAMI PARA EL MUNDO",
@@ -155,7 +157,8 @@
     "eyebrow": "Colaboraciones de Confianza",
     "titlePre": "Nuestros",
     "titleEmphasis": "Aliados",
-    "titlePost": "."
+    "titlePost": ".",
+    "logoAlt": "Logo de {name}"
   },
   "footer": {
     "tagline": "La plataforma de IA creada para quienes dirigen la hospitalidad.",
@@ -170,6 +173,16 @@
     "privacyMetaTitle": "Política de privacidad",
     "privacyMetaDescription": "Política de tratamiento de datos de Distinct Hospitality Solutions — en cumplimiento de la Ley 1581 de 2012 de Colombia (Habeas Data) y de las leyes de privacidad aplicables de EE. UU. (CCPA).",
     "ariaLabel": "Pie de página global"
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "privacyTitle": "Política de Tratamiento de Datos",
+    "effectiveFrom": "Vigente desde el {date}",
+    "privacyFallback": "El texto completo de la política se está actualizando. Al usar nuestros servicios, aceptas nuestras prácticas de tratamiento de datos de conformidad con la Ley de Habeas Data de Colombia (Ley 1581 de 2012) y las leyes de privacidad aplicables de EE. UU. (incluida la CCPA).",
+    "cookieTitle": "Política de Cookies",
+    "cookieFallbackBefore": "Este sitio usa únicamente las cookies esenciales necesarias para mantener tu sesión iniciada y recordar tus preferencias de idioma y tema. No usamos cookies publicitarias ni de seguimiento de terceros. Consulta nuestra",
+    "privacyLink": "Política de Privacidad",
+    "cookieFallbackAfter": "para saber cómo tratamos tus datos personales."
   },
   "card": {
     "viewMore": "Ver Más",
@@ -201,7 +214,8 @@
     "overview": "Descripción",
     "preview": "Vista Previa",
     "ctaTitle": "¿Listo para llevar esta formación a tu equipo?",
-    "ctaBody": "Escríbenos y nuestro equipo te guiará en la inscripción, precios e implementación."
+    "ctaBody": "Escríbenos y nuestro equipo te guiará en la inscripción, precios e implementación.",
+    "previewTitle": "{title} — Vista previa"
   },
   "login": {
     "eyebrow": "Cuenta",

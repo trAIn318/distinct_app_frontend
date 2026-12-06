@@ -88,7 +88,7 @@ export default function TestimonialsCarousel({
             aria-atomic="true"
           >
             {t.rating ? (
-              <div className={styles.stars} aria-label={`Rated ${t.rating} out of 5`}>
+              <div className={styles.stars} aria-label={tr("rating", { n: t.rating })}>
                 {"★".repeat(t.rating)}
                 <span className={styles.starsEmpty}>
                   {"★".repeat(Math.max(0, 5 - t.rating))}
@@ -137,7 +137,7 @@ export default function TestimonialsCarousel({
                 type="button"
                 role="tab"
                 aria-selected={i === index}
-                aria-label={`Show testimonial ${i + 1}`}
+                aria-label={tr("showTestimonial", { n: i + 1 })}
                 className={`${styles.dot} ${i === index ? styles.dotActive : ""}`}
                 onClick={() => handleManual(i)}
               />

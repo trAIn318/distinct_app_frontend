@@ -12,14 +12,15 @@ export async function generateMetadata() {
 }
 
 export default async function CookiePolicy() {
+  const t = await getT("legal");
   const policy = await getFormPolicy("cookie").catch(() => null);
 
   return (
     <div className={styles.page}>
       <main className="container">
         <div className={styles.content}>
-          <span className={styles.eyebrow}>Legal</span>
-          <h1 className={styles.headline}>Cookie Policy</h1>
+          <span className={styles.eyebrow}>{t("eyebrow")}</span>
+          <h1 className={styles.headline}>{t("cookieTitle")}</h1>
 
           {policy?.form_purpose ? (
             <article className={styles.policyArticle}>
@@ -27,13 +28,11 @@ export default async function CookiePolicy() {
             </article>
           ) : (
             <p className={styles.bodyCopy}>
-              This site uses only essential cookies required to keep you signed
-              in and to remember your language and theme preferences. We do not
-              use advertising or third-party tracking cookies. See our{" "}
+              {t("cookieFallbackBefore")}{" "}
               <Link href="/privacy-policy" style={{ color: "var(--color-gold)" }}>
-                Privacy Policy
+                {t("privacyLink")}
               </Link>{" "}
-              for how we handle your personal data.
+              {t("cookieFallbackAfter")}
             </p>
           )}
         </div>

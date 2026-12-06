@@ -97,7 +97,9 @@
     "title": "Voices from the Floor",
     "previous": "Previous testimonial",
     "next": "Next testimonial",
-    "selector": "Testimonial selector"
+    "selector": "Testimonial selector",
+    "rating": "Rated {n} out of 5",
+    "showTestimonial": "Show testimonial {n}"
   },
   "platform": {
     "eyebrow": "FROM MIAMI TO THE WORLD",
@@ -155,7 +157,8 @@
     "eyebrow": "Trusted Collaborations",
     "titlePre": "Our",
     "titleEmphasis": "Partners",
-    "titlePost": "."
+    "titlePost": ".",
+    "logoAlt": "{name} logo"
   },
   "footer": {
     "tagline": "The AI platform built for the people who run hospitality.",
@@ -170,6 +173,16 @@
     "privacyMetaTitle": "Privacy Policy",
     "privacyMetaDescription": "Data Processing Policy for Distinct Hospitality Solutions — compliant with Colombia's Ley 1581/2012 (Habeas Data) and applicable US privacy laws (CCPA).",
     "ariaLabel": "Global Footer"
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "privacyTitle": "Data Processing Policy",
+    "effectiveFrom": "Effective from {date}",
+    "privacyFallback": "The full policy text is being updated. By using our services, you agree to our data processing practices in accordance with Colombia's Habeas Data Law (Ley 1581 of 2012) and applicable US privacy laws (including CCPA).",
+    "cookieTitle": "Cookie Policy",
+    "cookieFallbackBefore": "This site uses only essential cookies required to keep you signed in and to remember your language and theme preferences. We do not use advertising or third-party tracking cookies. See our",
+    "privacyLink": "Privacy Policy",
+    "cookieFallbackAfter": "for how we handle your personal data."
   },
   "card": {
     "viewMore": "View More",
@@ -201,7 +214,8 @@
     "overview": "Overview",
     "preview": "Preview",
     "ctaTitle": "Ready to bring this training to your team?",
-    "ctaBody": "Reach out and our team will walk you through enrollment, pricing, and rollout."
+    "ctaBody": "Reach out and our team will walk you through enrollment, pricing, and rollout.",
+    "previewTitle": "{title} — Preview"
   },
   "login": {
     "eyebrow": "Account",
