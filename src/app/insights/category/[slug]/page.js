@@ -20,7 +20,11 @@ export async function generateMetadata({ params }) {
   if (!categoria) return {};
 
   const url = `${SITE_URL}/insights/category/${categoria.slug}`;
-  const descripcion = `White papers and research from Distinct Hospitality Solutions on ${categoria.name}.`;
+  // Esta descripción estaba escrita con PLANTILLA, y una plantilla no se ve en
+  // un grep de comillas: es la misma forma que ya se escapó una vez. El nombre
+  // de la categoría es un DATO y entra como variable, no traducido.
+  const t = await getT("insights");
+  const descripcion = t("categoryMetaDescription", { category: categoria.name });
 
   return {
     // Cada página de categoría necesita su propio título, descripción y

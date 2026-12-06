@@ -215,6 +215,7 @@
     "preview": "Vista Previa",
     "ctaTitle": "¿Listo para llevar esta formación a tu equipo?",
     "ctaBody": "Escríbenos y nuestro equipo te guiará en la inscripción, precios e implementación.",
+    "metaNotFound": "Curso no encontrado",
     "previewTitle": "{title} — Vista previa"
   },
   "login": {
@@ -706,10 +707,12 @@
       "invalidCredentials": "Ese usuario o contraseña no es correcto.",
       "invalidCode": "Ese código no es correcto o ya venció. Pide uno nuevo.",
       "accountInactive": "Esa cuenta está desactivada. Contacta a tu administrador.",
+      "billingSuspended": "La suscripción de tu empresa está suspendida. Contacta a tu administrador.",
       "accountBlocked": "Esa cuenta quedó bloqueada un rato tras demasiados intentos fallidos. Intenta de nuevo más tarde.",
       "wrongPassword": "Esa contraseña no es correcta. Escríbela de nuevo.",
       "usernameTaken": "Ese nombre de usuario ya está tomado. Elige otro.",
       "emailTaken": "Ese correo ya tiene una cuenta. Inicia sesión en vez de registrarte.",
+      "invitationPending": "Ya tienes una invitación pendiente. Revisa tu correo y usa el enlace de la invitación para activar tu cuenta.",
       "maxAttempts": "Ya usaste todos los intentos de esta evaluación.",
       "noEvaluation": "Este curso todavía no tiene evaluación.",
       "noQuestions": "Esta evaluación todavía no tiene preguntas. Contacta al administrador de la plataforma.",
@@ -806,6 +809,7 @@
     "relatedHeading": "Papers relacionados",
     "categoryLabel": "Categoría",
     "categoryIntro": "Papers clasificados en este tema.",
+    "categoryMetaDescription": "White papers e investigación de Distinct Hospitality Solutions sobre {category}.",
     "bookDemo": "Agendar una demo",
     "bookDemoSupport": "Mira cómo funciona Distinct en tu propiedad.",
     "metaTitle": "White papers e investigación para líderes de hospitalidad",

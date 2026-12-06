@@ -9,15 +9,26 @@ import { getT, getLocale } from "../../../i18n/server";
 import { getCourseTitle, getCourseDescription } from "../../../lib/courseText";
 import styles from "./page.module.css";
 
+/**
+ * La pestaña y lo que indexa Google salen en el idioma de la página.
+ *
+ * Esta página se escapó de la auditoría porque ya tenía `generateMetadata` (lo
+ * que se buscó fue `export const metadata`), y el resultado era que el `<h1>`
+ * decía "Camarero" mientras la pestaña decía "Waiter": el CUERPO sí resolvía el
+ * idioma con `getCourseTitle/getCourseDescription` y los metadatos no. Se usan
+ * los MISMOS dos ayudantes, para que las dos mitades no puedan separarse.
+ */
 export async function generateMetadata({ params }) {
   const { id } = await params;
+  const t = await getT("courseDetail");
+  const locale = await getLocale();
   const course = await getCourse(id);
   if (!course) {
-    return { title: "Course not found | Distinct Hospitality Solutions" };
+    return { title: `${t("metaNotFound")} | Distinct Hospitality Solutions` };
   }
   return {
-    title: `${course.title} | Distinct Hospitality Solutions`,
-    description: course.description?.slice(0, 160) || undefined,
+    title: `${getCourseTitle(course, locale)} | Distinct Hospitality Solutions`,
+    description: getCourseDescription(course, locale).slice(0, 160) || undefined,
   };
 }
 

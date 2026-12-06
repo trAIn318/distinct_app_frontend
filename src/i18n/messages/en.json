@@ -215,6 +215,7 @@
     "preview": "Preview",
     "ctaTitle": "Ready to bring this training to your team?",
     "ctaBody": "Reach out and our team will walk you through enrollment, pricing, and rollout.",
+    "metaNotFound": "Course not found",
     "previewTitle": "{title} — Preview"
   },
   "login": {
@@ -706,10 +707,12 @@
       "invalidCredentials": "That username or password is not correct.",
       "invalidCode": "That code is wrong or has expired. Ask for a new one.",
       "accountInactive": "That account is deactivated. Contact your administrator.",
+      "billingSuspended": "Your company's subscription is suspended. Contact your administrator.",
       "accountBlocked": "That account is blocked for a while after too many failed attempts. Try again later.",
       "wrongPassword": "That password is not correct. Type it again.",
       "usernameTaken": "That username is already taken. Choose another one.",
       "emailTaken": "That email already has an account. Sign in instead.",
+      "invitationPending": "You already have an invitation waiting. Check your email and use the invitation link to activate your account.",
       "maxAttempts": "You already used every attempt for this evaluation.",
       "noEvaluation": "This course does not have an evaluation yet.",
       "noQuestions": "This evaluation has no questions yet. Contact the platform administrator.",
@@ -806,6 +809,7 @@
     "relatedHeading": "Related papers",
     "categoryLabel": "Category",
     "categoryIntro": "Papers filed under this topic.",
+    "categoryMetaDescription": "White papers and research from Distinct Hospitality Solutions on {category}.",
     "bookDemo": "Book a demo",
     "bookDemoSupport": "See how Distinct works for your property.",
     "metaTitle": "White Papers and Research for Hospitality Leaders",

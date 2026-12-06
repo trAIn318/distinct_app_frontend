@@ -305,6 +305,24 @@ const ERROR_CODES = Object.freeze({
   accountBlocked: "accountBlocked",
   usernameTaken: "usernameTaken",
   emailTaken: "emailTaken",
+  // El corte por falta de pago (`_finish_login`, api/views.py:134). Es un 403
+  // igual que `accountInactive`, asi que sin codigo propio sale por
+  // POR_ESTADO como `forbidden` -"no tienes permiso"- y manda al jefe de la
+  // empresa a buscar en el sitio equivocado con la contraseña CORRECTA.
+  //
+  // Este NO entra por una firma de texto: entra por el BOOLEANO
+  // `billing_suspended` que el backend puso en el cuerpo justo para eso y que
+  // `api.js` convierte en `err.code`. Un booleano no se rompe cuando alguien
+  // reescribe la frase; una firma de texto si. Mismo contrato que el 402 de
+  // membresia, que ya se reconoce por `membership_required`.
+  billingSuspended: "billingSuspended",
+  // Quien fue INVITADO e intenta registrarse por su cuenta (409,
+  // `INVITATION_PENDING_MESSAGE`). `already` -el codigo del 409- esta escrito
+  // para el JEFE y en tercera persona ("Esta persona ya esta en tu equipo"):
+  // quien lee esto es la persona misma, en la pantalla de crear cuenta, y lo
+  // que necesita es la instruccion que la desatasca -mirar su correo y usar el
+  // enlace-. Es la misma trampa que ya se evito con `duplicateName`.
+  invitationPending: "invitationPending",
   // Mi cuenta: el borrado pide la contraseña y hay que poder reescribirla.
   wrongPassword: "wrongPassword",
   // Evaluaciones. Los tres son estados del curso, no fallos del servicio:
@@ -457,6 +475,18 @@ const POR_TEXTO = [
   // personas del equipo: aquí no aplica.
   ["username already taken", ERROR_CODES.usernameTaken],
   ["email already registered", ERROR_CODES.emailTaken],
+  // El tercer 409 del registro: la cuenta la creó una INVITACIÓN y solo se
+  // activa con su enlace (`INVITATION_PENDING_MESSAGE`, api/views.py:85, que
+  // sale en :688 y en :813). La firma pierde el acento al normalizarse, así que
+  // es "invitacion pendiente". No se solapa con la de arriba
+  // ("invitacion vigente"), y va al final igual que el resto del grupo, así que
+  // ninguna firma vieja cambia de significado.
+  ["invitacion pendiente", ERROR_CODES.invitationPending],
+  // Prosa de DRF (`EmailField`), no del backend: `RegisterForm.validate()` solo
+  // exige un "@", así que `ana@gmail` llega al servidor y vuelve con esto. Sin
+  // firma salía como el genérico y la pantalla dejaba de decir QUÉ campo está
+  // mal. La clave `invalidEmail` ya existía: cero copy nuevo.
+  ["enter a valid email", ERROR_CODES.invalidEmail],
   // Mi cuenta: el 400 del borrado cuando la contraseña no coincide.
   ["password confirmation is required", ERROR_CODES.wrongPassword],
   // Evaluaciones (api/eval_views.py).

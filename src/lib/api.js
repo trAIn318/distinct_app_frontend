@@ -101,10 +101,31 @@ async function fetchResilient(url, options, { retries = 3, baseDelayMs = 2000 } 
  * acababa pintando la frase en inglés — la misma fuga que ya se cerró en el
  * panel de Admin Company con firmas de texto.
  */
-function conEstado(mensaje, status) {
+function conEstado(mensaje, status, code) {
   const error = new Error(mensaje);
   error.status = status;
+  if (code) error.code = code;
   return error;
+}
+
+/**
+ * Código del corte por falta de pago, o `undefined`.
+ *
+ * El 403 de una suscripción suspendida (`_finish_login`, api/views.py:134) es
+ * INDISTINGUIBLE por el estado de un 403 de permisos o de "Account inactive.":
+ * el frontend lo pintaba como "no tienes permiso" a quien había escrito la
+ * contraseña correcta. Lo que lo distingue es el BOOLEANO `billing_suspended`,
+ * que el backend puso en el cuerpo precisamente para no depender del texto
+ * (lo documenta en `_respuesta_de_corte`, api/views.py:285) y que esta capa
+ * tiraba a la basura.
+ *
+ * Viaja como `error.code` porque es el primer paso de `errorMessageFor`
+ * (`codigoDe`, src/lib/companyAdmin.js): un booleano no se rompe cuando
+ * alguien reescribe la frase; una firma de texto sí. Mismo contrato que el 402
+ * de membresía, que ya se reconoce por `membership_required`.
+ */
+function codigoDeCorte(data) {
+  return data && data.billing_suspended === true ? "billingSuspended" : undefined;
 }
 
 /**
@@ -126,7 +147,8 @@ export async function loginApi(identifier, password) {
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw conEstado(data.detail || "Invalid credentials.", res.status);
+    throw conEstado(
+      data.detail || "Invalid credentials.", res.status, codigoDeCorte(data));
   }
   return data;
 }
@@ -151,7 +173,13 @@ export async function verifyLoginOtpApi(identifier, otp) {
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.detail || "Invalid or expired code.");
+    // `verify-login-otp` pasa por la MISMA puerta que el login (`_finish_login`
+    // cubre los cinco caminos que entregan sesión), así que el corte por pago
+    // también sale por aquí: una empresa suspendida cuya cuenta pide OTP leería
+    // "no tienes permiso" en el segundo paso. El estado viaja por lo mismo que
+    // en el login: sin él, el 403 no tiene de dónde salir.
+    throw conEstado(
+      data.detail || "Invalid or expired code.", res.status, codigoDeCorte(data));
   }
   return data;
 }
