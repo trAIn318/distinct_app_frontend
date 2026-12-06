@@ -14,7 +14,7 @@ export default async function Footer() {
   const t = await getT("footer");
 
   return (
-    <footer className={styles.footer} aria-label="Global Footer">
+    <footer className={styles.footer} aria-label={t("ariaLabel")}>
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.brandColumn}>

@@ -132,7 +132,7 @@ export default function SettingsPanel({ menu = [] }) {
 
         <div className={styles.settingGroup}>
           <span className={styles.settingLabel}>{t("language")}</span>
-          <div className={styles.segmented} role="radiogroup" aria-label="UI language">
+          <div className={styles.segmented} role="radiogroup" aria-label={t("languageGroup")}>
             {SUPPORTED_LANGUAGES.map((l) => (
               <button
                 key={l.code}
@@ -150,7 +150,7 @@ export default function SettingsPanel({ menu = [] }) {
 
         <div className={styles.settingGroup}>
           <span className={styles.settingLabel}>{t("theme")}</span>
-          <div className={styles.segmented} role="radiogroup" aria-label="Theme">
+          <div className={styles.segmented} role="radiogroup" aria-label={t("themeGroup")}>
             <button
               type="button"
               role="radio"

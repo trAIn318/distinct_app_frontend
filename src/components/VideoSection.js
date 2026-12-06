@@ -1,14 +1,17 @@
 import TrainWord from "./TrainWord";
+import { getT } from "../i18n/server";
 import styles from "./VideoSection.module.css";
 
 const VIDEO_POSTER_URL = "/video/demo_main_poster.jpg";
 const VIDEO_SRC_URL = "/video/demo_main.mp4";
 
-export default function VideoSection({
+export default async function VideoSection({
   label = "trAIn REDUCES ONBOARDING TIME",
   className = "",
   background = "charcoal",
 }) {
+  const t = await getT("video");
+
   // Helper to render label with branded TrainWord
   const renderLabel = (text) => {
     if (typeof text !== 'string') return text;
@@ -24,7 +27,7 @@ export default function VideoSection({
   return (
     <section
       className={`${styles.section} ${background === "obsidian" ? styles.sectionObsidian : ""} ${className}`.trim()}
-      aria-label="Video Demonstration"
+      aria-label={t("ariaLabel")}
     >
       <div className="container">
         <span className={styles.label}>
@@ -39,7 +42,7 @@ export default function VideoSection({
             poster={VIDEO_POSTER_URL}
           >
             <source src={VIDEO_SRC_URL} type="video/mp4" />
-            Your browser does not support the video tag.
+            {t("unsupported")}
           </video>
         </div>
       </div>

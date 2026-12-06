@@ -370,7 +370,7 @@ export default function RegisterForm({ policy }) {
                 type="button"
                 className={registerStyles.modalClose}
                 onClick={() => setShowPolicy(false)}
-                aria-label="Close"
+                aria-label={t("close")}
               >
                 ×
               </button>

@@ -74,7 +74,7 @@ export default async function PaperPage({ params }) {
           <div className="container">
             {/* Migas de pan visibles. El dato estructurado que las acompaña va
                 arriba en BreadcrumbList (sección 6 de la ficha). */}
-            <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+            <nav className={styles.breadcrumb} aria-label={t("breadcrumbLabel")}>
               <Link href="/">{t("breadcrumbHome")}</Link>
               <span aria-hidden="true">/</span>
               <Link href="/insights">{t("breadcrumbHub")}</Link>

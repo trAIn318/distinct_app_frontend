@@ -12,6 +12,7 @@
  */
 
 import { useEffect, useRef } from "react";
+import { useT } from "../i18n/client";
 import styles from "./NavDrawer.module.css";
 
 export default function NavDrawer({
@@ -25,6 +26,7 @@ export default function NavDrawer({
   width,
   children,
 }) {
+  const t = useT("nav");
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
   const wasOpen = useRef(false);
@@ -97,7 +99,7 @@ export default function NavDrawer({
             type="button"
             className={styles.closeButton}
             onClick={() => onOpenChange(false)}
-            aria-label="Close"
+            aria-label={t("closePanel")}
           >
             ×
           </button>

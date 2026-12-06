@@ -117,7 +117,7 @@ export default function ScrollRail() {
   if (sections.length < 2) return null;
 
   return (
-    <nav className={styles.rail} aria-label="Page sections">
+    <nav className={styles.rail} aria-label={t("pageSections")}>
       <div className={styles.track} aria-hidden="true">
         <div
           className={styles.fill}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useT } from "../i18n/client";
 import styles from "./TestimonialsCarousel.module.css";
 
 // Tiempos en ms
@@ -22,6 +23,7 @@ export default function TestimonialsCarousel({
   eyebrow = "What our learners say",
   title = "Voices from the Floor",
 }) {
+  const tr = useT("testimonials");
   const [index, setIndex] = useState(0);
   const [nextDelay, setNextDelay] = useState(BASE_INTERVAL);
 
@@ -73,7 +75,7 @@ export default function TestimonialsCarousel({
               type="button"
               className={`${styles.navBtn} ${styles.navPrev}`}
               onClick={() => handleManual(index - 1)}
-              aria-label="Previous testimonial"
+              aria-label={tr("previous")}
             >
               ←
             </button>
@@ -120,7 +122,7 @@ export default function TestimonialsCarousel({
               type="button"
               className={`${styles.navBtn} ${styles.navNext}`}
               onClick={() => handleManual(index + 1)}
-              aria-label="Next testimonial"
+              aria-label={tr("next")}
             >
               →
             </button>
@@ -128,7 +130,7 @@ export default function TestimonialsCarousel({
         </div>
 
         {count > 1 && (
-          <div className={styles.dots} role="tablist" aria-label="Testimonial selector">
+          <div className={styles.dots} role="tablist" aria-label={tr("selector")}>
             {testimonials.map((tt, i) => (
               <button
                 key={tt.id}

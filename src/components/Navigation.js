@@ -93,7 +93,7 @@ export default function Navigation() {
 
         <div className={styles.rightCluster}>
         {/* Desktop Navigation */}
-        <nav className={styles.navLinks} aria-label="Main Navigation">
+        <nav className={styles.navLinks} aria-label={t("mainNavigation")}>
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -161,7 +161,7 @@ export default function Navigation() {
           className={`${styles.menuButton} ${isMobileMenuOpen ? styles.menuButtonOpen : ""}`}
           onClick={toggleMenu}
           aria-expanded={isMobileMenuOpen}
-          aria-label="Toggle navigation menu"
+          aria-label={t("toggleMenu")}
         >
           <span className={styles.menuButtonLine}></span>
           <span className={styles.menuButtonLine}></span>
@@ -176,7 +176,7 @@ export default function Navigation() {
       >
         <nav
           className={styles.mobileMenuLinks}
-          aria-label="Mobile Navigation"
+          aria-label={t("mobileNavigation")}
           style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--space-6)" }}
         >
           {navLinks.map((link) => {

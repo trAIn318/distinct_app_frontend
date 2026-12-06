@@ -22,7 +22,7 @@ export default async function PlatformOverview() {
         <div className={styles.imageWrapper}>
           <img
             src="/img/platform_overview.webp"
-            alt="High-end luxury hotel front desk with professional staff"
+            alt={t("imageAlt")}
             className={styles.image}
             loading="lazy"
           />

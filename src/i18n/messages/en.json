@@ -11,7 +11,11 @@
     "signOut": "Sign Out",
     "myAccount": "My Account",
     "dashboard": "Dashboard",
-    "hi": "Hi, {name}"
+    "hi": "Hi, {name}",
+    "closePanel": "Close",
+    "mainNavigation": "Main Navigation",
+    "toggleMenu": "Toggle navigation menu",
+    "mobileNavigation": "Mobile Navigation"
   },
   "settings": {
     "title": "Settings",
@@ -20,7 +24,9 @@
     "theme": "Theme",
     "dark": "Dark",
     "light": "Light",
-    "note": "Preferences are saved on this device — and to your account when you're signed in."
+    "note": "Preferences are saved on this device — and to your account when you're signed in.",
+    "languageGroup": "UI language",
+    "themeGroup": "Theme"
   },
   "menu": {
     "loadCvs": "Load CVs",
@@ -44,7 +50,8 @@
     "contact": "Contact",
     "partners": "Partners",
     "section": "Section {n}",
-    "goTo": "Go to {label}"
+    "goTo": "Go to {label}",
+    "pageSections": "Page sections"
   },
   "hero": {
     "eyebrow": "Distinct Hospitality Solutions",
@@ -87,13 +94,17 @@
   },
   "testimonials": {
     "eyebrow": "What our learners say",
-    "title": "Voices from the Floor"
+    "title": "Voices from the Floor",
+    "previous": "Previous testimonial",
+    "next": "Next testimonial",
+    "selector": "Testimonial selector"
   },
   "platform": {
     "eyebrow": "FROM MIAMI TO THE WORLD",
     "titleRest": "smarter. Perform better. Earn more",
     "bodyPre": "Distinct is an AI-powered performance platform that tracks employee behavior, connects it to guest experience, and drives revenue across hospitality operations at scale. We",
-    "bodyPost": "teams through our platform's immersive multilingual programs."
+    "bodyPost": "teams through our platform's immersive multilingual programs.",
+    "imageAlt": "High-end luxury hotel front desk with professional staff"
   },
   "howItWorks": {
     "eyebrow": "HOW IT WORKS",
@@ -157,7 +168,8 @@
     "cookieMetaTitle": "Cookie Policy",
     "cookieMetaDescription": "How Distinct Hospitality Solutions uses cookies — compliant with Colombia's Ley 1581/2012 and applicable US privacy laws (CCPA).",
     "privacyMetaTitle": "Privacy Policy",
-    "privacyMetaDescription": "Data Processing Policy for Distinct Hospitality Solutions — compliant with Colombia's Ley 1581/2012 (Habeas Data) and applicable US privacy laws (CCPA)."
+    "privacyMetaDescription": "Data Processing Policy for Distinct Hospitality Solutions — compliant with Colombia's Ley 1581/2012 (Habeas Data) and applicable US privacy laws (CCPA).",
+    "ariaLabel": "Global Footer"
   },
   "card": {
     "viewMore": "View More",
@@ -764,7 +776,8 @@
     "bookDemo": "Book a demo",
     "bookDemoSupport": "See how Distinct works for your property.",
     "metaTitle": "White Papers and Research for Hospitality Leaders",
-    "metaDescription": "Research and point of view from Distinct Hospitality Solutions on workforce intelligence, training and technology in hospitality."
+    "metaDescription": "Research and point of view from Distinct Hospitality Solutions on workforce intelligence, training and technology in hospitality.",
+    "breadcrumbLabel": "Breadcrumb"
   },
   "notFound": {
     "title": "Page not found",
@@ -1060,5 +1073,9 @@
     },
     "metaTitle": "Courses for your team",
     "metaDescription": "Choose a course and enroll several people on your team at once."
+  },
+  "video": {
+    "ariaLabel": "Video Demonstration",
+    "unsupported": "Your browser does not support the video tag."
   }
 }

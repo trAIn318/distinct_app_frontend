@@ -11,7 +11,11 @@
     "signOut": "Cerrar Sesión",
     "myAccount": "Mi Cuenta",
     "dashboard": "Tablero",
-    "hi": "Hola, {name}"
+    "hi": "Hola, {name}",
+    "closePanel": "Cerrar",
+    "mainNavigation": "Navegación principal",
+    "toggleMenu": "Mostrar u ocultar el menú de navegación",
+    "mobileNavigation": "Navegación móvil"
   },
   "settings": {
     "title": "Configuración",
@@ -20,7 +24,9 @@
     "theme": "Tema",
     "dark": "Oscuro",
     "light": "Claro",
-    "note": "Tus preferencias se guardan en este dispositivo — y en tu cuenta cuando inicias sesión."
+    "note": "Tus preferencias se guardan en este dispositivo — y en tu cuenta cuando inicias sesión.",
+    "languageGroup": "Idioma de la interfaz",
+    "themeGroup": "Tema"
   },
   "menu": {
     "loadCvs": "Cargar CVs",
@@ -44,7 +50,8 @@
     "contact": "Contacto",
     "partners": "Aliados",
     "section": "Sección {n}",
-    "goTo": "Ir a {label}"
+    "goTo": "Ir a {label}",
+    "pageSections": "Secciones de la página"
   },
   "hero": {
     "eyebrow": "Distinct Hospitality Solutions",
@@ -87,13 +94,17 @@
   },
   "testimonials": {
     "eyebrow": "Lo que dicen nuestros estudiantes",
-    "title": "Voces desde la Operación"
+    "title": "Voces desde la Operación",
+    "previous": "Testimonio anterior",
+    "next": "Testimonio siguiente",
+    "selector": "Selector de testimonios"
   },
   "platform": {
     "eyebrow": "DE MIAMI PARA EL MUNDO",
     "titleRest": "más inteligente. Rinde mejor. Gana más",
     "bodyPre": "Distinct es una plataforma de desempeño impulsada por IA que mide el comportamiento del personal, lo conecta con la experiencia del huésped y genera ingresos en operaciones de hospitalidad a escala. Capacitamos",
-    "bodyPost": "equipos a través de los programas inmersivos y multilingües de nuestra plataforma."
+    "bodyPost": "equipos a través de los programas inmersivos y multilingües de nuestra plataforma.",
+    "imageAlt": "Recepción de un hotel de lujo con personal profesional"
   },
   "howItWorks": {
     "eyebrow": "CÓMO FUNCIONA",
@@ -157,7 +168,8 @@
     "cookieMetaTitle": "Política de cookies",
     "cookieMetaDescription": "Cómo Distinct Hospitality Solutions usa las cookies — en cumplimiento de la Ley 1581 de 2012 de Colombia y de las leyes de privacidad aplicables de EE. UU. (CCPA).",
     "privacyMetaTitle": "Política de privacidad",
-    "privacyMetaDescription": "Política de tratamiento de datos de Distinct Hospitality Solutions — en cumplimiento de la Ley 1581 de 2012 de Colombia (Habeas Data) y de las leyes de privacidad aplicables de EE. UU. (CCPA)."
+    "privacyMetaDescription": "Política de tratamiento de datos de Distinct Hospitality Solutions — en cumplimiento de la Ley 1581 de 2012 de Colombia (Habeas Data) y de las leyes de privacidad aplicables de EE. UU. (CCPA).",
+    "ariaLabel": "Pie de página global"
   },
   "card": {
     "viewMore": "Ver Más",
@@ -764,7 +776,8 @@
     "bookDemo": "Agendar una demo",
     "bookDemoSupport": "Mira cómo funciona Distinct en tu propiedad.",
     "metaTitle": "White papers e investigación para líderes de hospitalidad",
-    "metaDescription": "Investigación y punto de vista de Distinct Hospitality Solutions sobre inteligencia de talento, formación y tecnología en hospitalidad."
+    "metaDescription": "Investigación y punto de vista de Distinct Hospitality Solutions sobre inteligencia de talento, formación y tecnología en hospitalidad.",
+    "breadcrumbLabel": "Ruta de navegación"
   },
   "notFound": {
     "title": "Página no encontrada",
@@ -1060,5 +1073,9 @@
     },
     "metaTitle": "Cursos para tu equipo",
     "metaDescription": "Elige un curso e inscribe a varias personas de tu equipo a la vez."
+  },
+  "video": {
+    "ariaLabel": "Demostración en video",
+    "unsupported": "Tu navegador no admite la etiqueta de video."
   }
 }

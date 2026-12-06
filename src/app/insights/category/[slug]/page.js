@@ -44,7 +44,7 @@ export default async function CategoryPage({ params }) {
     <div className={styles.page}>
       <header className={styles.header}>
         <div className="container">
-          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+          <nav className={styles.breadcrumb} aria-label={t("breadcrumbLabel")}>
             <Link href="/">{t("breadcrumbHome")}</Link>
             <span aria-hidden="true">/</span>
             <Link href="/insights">{t("breadcrumbHub")}</Link>
