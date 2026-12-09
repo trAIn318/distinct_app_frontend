@@ -45,6 +45,17 @@
   max-width: 61.8%;
 }
 
+/* ── Calculadora ─────────────────────────────────────── */
+
+/* Va ARRIBA del listado a proposito: quien llega aqui desde el white paper
+   viene buscando la calculadora, y no deberia tener que pasar por delante de
+   todos los papers para encontrarla. */
+.calcSection {
+  padding-top: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-8);
+}
+
 /* ── Listado ───────────────────────────────────────────────────────────── */
 
 .listSection {

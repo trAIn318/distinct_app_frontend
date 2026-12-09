@@ -1,0 +1,216 @@
+/*
+ * Calculadora de coste de rotacion.
+ *
+ * El handoff de diseno venia como HTML suelto con los colores escritos a mano
+ * (#0E0E0F, #C9A24B, #17171A) y esquinas redondeadas de 10 a 16px. Aqui todo
+ * sale de tokens y NO hay radios: claude.md 2.1 prohibe el color a mano y 3.4
+ * pide `border-radius: 0` en tarjetas. El resultado se ve igual, y ademas se
+ * adapta al tema claro, que el HTML suelto no hacia.
+ *
+ * DORADO: uno solo en toda la pieza (claude.md 2.2: "maximum one gold element
+ * per viewport") y es la CIFRA, que es lo unico que la calculadora existe para
+ * decir. El handoff lo usaba en cuatro sitios a la vez.
+ *
+ * Es `--color-gold-muted` y no `--color-gold` porque se midio en los dos
+ * temas: muted da 5.80:1 sobre la tarjeta oscura y 4.44:1 sobre la clara,
+ * mientras que `--color-gold` cae a 3.17:1 en tema claro — que pasa AA solo
+ * por ser texto grande, y por poco.
+ *
+ * TEXTO DE LOS CAMPOS: en marfil, no en el gris secundario. El gris
+ * (`--color-smoke`) sobre la tarjeta oscura mide 3.75:1, por debajo del 4.5
+ * que pide AA para texto normal. La jerarquia la hacen el tamano y la
+ * tipografia, no el color.
+ */
+
+.card {
+  background: var(--color-surface-dark);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: var(--space-6);
+  max-width: 44rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+  line-height: 1.618;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 var(--space-3);
+  color: var(--color-ivory);
+}
+
+.intro {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-6);
+}
+
+/* Movil primero: una columna. Los tres campos caben en fila desde 768px. */
+.fields {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  margin-bottom: var(--space-2);
+}
+
+.input {
+  width: 100%;
+  background: var(--color-obsidian);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  color: var(--color-ivory);
+  font-family: var(--font-label);
+  font-size: var(--text-base);
+  padding: var(--space-3) var(--space-4);
+  box-sizing: border-box;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-gold-muted);
+  outline-offset: 2px;
+}
+
+.hint {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-2);
+}
+
+.result {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  text-align: center;
+}
+
+.resultLabel {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+}
+
+/* La cifra: --font-label porque claude.md 4 pide que los datos vayan en
+   monoespaciada, y --text-2xl para que sea texto grande a efectos de WCAG. */
+.total {
+  font-family: var(--font-label);
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  color: var(--color-gold-muted);
+  margin: var(--space-2) 0;
+}
+
+.people {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-ivory);
+  margin: 0;
+}
+
+.math {
+  font-family: var(--font-label);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin: var(--space-2) 0 0;
+}
+
+.insight {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-ivory);
+  text-align: left;
+}
+
+.insight strong {
+  font-weight: 500;
+}
+
+.cta {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
+.ctaQuestion {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-4);
+}
+
+/* Boton primario de claude.md 3.1: relleno obsidiana, sin radio, sin sombra,
+   versales con tracking, y dorado SOLO en hover (no cuenta como el dorado en
+   reposo de la pieza). */
+.ctaButton {
+  display: inline-block;
+  background: var(--color-obsidian);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-ivory);
+  border-radius: 0;
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-smooth),
+    color var(--duration-fast) var(--ease-smooth),
+    border-color var(--duration-fast) var(--ease-smooth);
+}
+
+.ctaButton:hover,
+.ctaButton:focus-visible {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-on-gold);
+}
+
+.disclaimer {
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: 1.618;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: var(--space-8);
+  }
+
+  .fields {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+  }
+
+  .heading {
+    font-size: var(--text-xl);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaButton {
+    transition: none;
+  }
+}

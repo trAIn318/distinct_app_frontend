@@ -1111,6 +1111,27 @@
     "metaTitle": "Cursos para tu equipo",
     "metaDescription": "Elige un curso e inscribe a varias personas de tu equipo a la vez."
   },
+  "calculator": {
+    "heading": "¿Cuánto te cuesta la rotación de personal?",
+    "intro": "Ingresa tres números de tu propia operación. El costo de reemplazo es todo lo que hace falta para sustituir a una persona: contratación, incorporación, horas de formación y productividad perdida.",
+    "teamLabel": "Tamaño del equipo",
+    "teamHint": "Empleados",
+    "rateLabel": "Rotación anual",
+    "rateHint": "Proporción del personal que se va en un año",
+    "costLabel": "Costo de reemplazar a una persona",
+    "costHint": "Tu mejor estimación",
+    "resultLabel": "Costo anual estimado de la rotación",
+    "peopleOne": "Alrededor de {count} persona reemplazada al año",
+    "peopleMany": "Alrededor de {count} personas reemplazadas al año",
+    "math": "{team} empleados × {rate}% × {cost}",
+    "pointsLead": "Cada 10 puntos de rotación",
+    "pointsBody": "son {amount} al año.",
+    "personLead": "Cada persona",
+    "personBody": "que retienes son {amount} que no gastas.",
+    "ctaQuestion": "¿Quieres hablar de dónde salen tus números y qué podría cambiar la formación?",
+    "ctaButton": "Habla con Distinct",
+    "disclaimer": "Los números de arranque ({team} empleados, {rate}%, {cost}) son solo un ejemplo, no una media del sector. El resultado es una estimación basada en lo que escribes."
+  },
   "video": {
     "ariaLabel": "Demostración en video",
     "unsupported": "Tu navegador no admite la etiqueta de video."

@@ -1111,6 +1111,27 @@
     "metaTitle": "Courses for your team",
     "metaDescription": "Choose a course and enroll several people on your team at once."
   },
+  "calculator": {
+    "heading": "What is staff turnover costing you?",
+    "intro": "Enter three numbers from your own operation. Replacement cost is everything it takes to replace one person: hiring, onboarding, training time and lost productivity.",
+    "teamLabel": "Team size",
+    "teamHint": "Employees",
+    "rateLabel": "Annual turnover rate",
+    "rateHint": "Share of staff who leave in a year",
+    "costLabel": "Cost to replace one person",
+    "costHint": "Your best estimate",
+    "resultLabel": "Estimated annual cost of turnover",
+    "peopleOne": "About {count} person replaced per year",
+    "peopleMany": "About {count} people replaced per year",
+    "math": "{team} staff × {rate}% × {cost}",
+    "pointsLead": "Every 10 points of turnover",
+    "pointsBody": "is {amount} a year.",
+    "personLead": "Every person",
+    "personBody": "you keep is {amount} you do not spend.",
+    "ctaQuestion": "Want to talk through where your numbers come from and what training could change?",
+    "ctaButton": "Talk to Distinct",
+    "disclaimer": "The starting numbers ({team} staff, {rate}%, {cost}) are an example only, not an industry average. Results are an estimate based on what you enter."
+  },
   "video": {
     "ariaLabel": "Video Demonstration",
     "unsupported": "Your browser does not support the video tag."

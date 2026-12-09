@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 import PaperCard from "../../components/PaperCard";
+import TurnoverCalculator from "../../components/TurnoverCalculator";
 import { getT } from "../../i18n/server";
 import { getAllCategories, getAllPapers } from "../../lib/insights";
 import OrganizationSchema from "../../components/OrganizationSchema";
@@ -28,6 +29,7 @@ export async function generateMetadata() {
 
 export default async function InsightsHub() {
   const t = await getT("insights");
+  const tCalc = await getT("calculator");
   const papers = getAllPapers();
   const categorias = getAllCategories();
   const [destacado, ...resto] = papers;
@@ -45,6 +47,19 @@ export default async function InsightsHub() {
           <p className={styles.intro}>{t("hubIntro")}</p>
         </div>
       </header>
+
+      {/* La calculadora de rotacion a la que remite el white paper "The Cost
+          of Not Training". Tiene su propio id para poder enlazarla directa
+          (/insights#calculator) desde el PDF o desde un correo. */}
+      <section
+        id="calculator"
+        className={styles.calcSection}
+        aria-label={tCalc("heading")}
+      >
+        <div className="container">
+          <TurnoverCalculator />
+        </div>
+      </section>
 
       <section className={styles.listSection} aria-label={t("hubTitle")}>
         <div className="container">
