@@ -37,17 +37,18 @@ export const ENLACE_DE_CONTACTO =
   "https://42fuxj.share-na2.hsforms.com/24Ln277W4Q_q7nIfS-ugOhw";
 
 /**
- * Los valores de arranque, tal como los fijo el handoff.
+ * Los valores de arranque.
+ *
+ * Plantilla y tasa son las que fijo el handoff. El costo es $5.000: el mismo
+ * "piso conservador" que usa el white paper. Se decidio asi el 2026-12-09
+ * porque el handoff traia $4.000 y las dos piezas de la misma campana no
+ * pueden dar cifras distintas para la misma cosa.
  *
  * Son un EJEMPLO y no una media del sector; el aviso del pie lo dice, y los
  * nombra interpolando estas constantes en vez de repetirlos a mano, para que
  * el dia que se cambie un valor el aviso no se quede mintiendo.
- *
- * Nota pendiente para el negocio: el paper usa $5.000 como "piso
- * conservador" y aqui el arranque es $4.000. Son dos cifras distintas en dos
- * sitios de la misma campana; cambiarlo es cambiar este 4000.
  */
-export const ARRANQUE = { plantilla: "40", rotacion: "60", costo: "4000" };
+export const ARRANQUE = { plantilla: "40", rotacion: "60", costo: "5000" };
 
 /**
  * El numero que escribio la persona, o 0.

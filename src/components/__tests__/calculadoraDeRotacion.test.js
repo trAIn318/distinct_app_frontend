@@ -49,10 +49,10 @@ describe("la calculadora de coste de rotacion", () => {
   it("arranca con el ejemplo y su cuenta a la vista", () => {
     pintar();
 
-    // 40 x 60% x $4.000 = $96.000, y 24 personas reemplazadas.
-    expect(screen.getByText("$96,000")).toBeInTheDocument();
+    // 40 x 60% x $5.000 = $120.000, y 24 personas reemplazadas.
+    expect(screen.getByText("$120,000")).toBeInTheDocument();
     expect(screen.getByText(/24 people replaced per year/)).toBeInTheDocument();
-    expect(screen.getByText("40 staff × 60% × $4,000")).toBeInTheDocument();
+    expect(screen.getByText("40 staff × 60% × $5,000")).toBeInTheDocument();
   });
 
   it("da el MISMO numero que el ejemplo publicado en el white paper", () => {
@@ -100,14 +100,14 @@ describe("la calculadora de coste de rotacion", () => {
 
   it("el aviso del pie nombra los valores de arranque de verdad", () => {
     // El handoff traia los numeros escritos a mano dentro de la frase ("40
-    // staff, 60%, $4,000"). Escritos a mano, el dia que alguien cambie un
+    // staff, 60%, $5,000"). Escritos a mano, el dia que alguien cambie un
     // valor por omision el aviso miente. Van interpolados.
     pintar();
 
     const esperado = en.calculator.disclaimer
       .split("{team}").join("40")
       .split("{rate}").join("60")
-      .split("{cost}").join("$4,000");
+      .split("{cost}").join("$5,000");
 
     expect(screen.getByText(esperado)).toBeInTheDocument();
   });
@@ -119,7 +119,7 @@ describe("la calculadora de coste de rotacion", () => {
     pintar();
     escribir(campos().plantilla, "120");
 
-    expect(document.body.textContent).toContain("(40 staff, 60%, $4,000)");
+    expect(document.body.textContent).toContain("(40 staff, 60%, $5,000)");
   });
 
   it("en espanol no queda ni una palabra en ingles fijo", () => {
@@ -156,7 +156,7 @@ describe("la calculadora de coste de rotacion", () => {
       </I18nProvider>
     );
 
-    expect(html).toContain("$96,000");
+    expect(html).toContain("$120,000");
     expect(html).toContain("40 staff");
     expect(html).toContain(en.calculator.resultLabel);
   });
