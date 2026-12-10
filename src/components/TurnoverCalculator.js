@@ -71,12 +71,19 @@ export default function TurnoverCalculator() {
 
   // Se formatea en el idioma de la persona: en espanol los miles van con
   // punto. La moneda es USD siempre, porque los precios de Distinct lo son.
+  //
+  // `useGrouping: "always"` porque el espanol, por norma, NO agrupa los
+  // numeros de cuatro cifras: dejaria "5000 US$" justo encima de
+  // "120.000 US$", dos cifras del mismo bloque leyendose distinto, y el
+  // white paper publica la suya agrupada ("$5,000"). En ingles no cambia
+  // nada. Lo comprueba la prueba de la agrupacion en espanol.
   const { dinero, numero } = useMemo(
     () => ({
       dinero: new Intl.NumberFormat(locale, {
         style: "currency",
         currency: "USD",
         maximumFractionDigits: 0,
+        useGrouping: "always",
       }),
       numero: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }),
     }),

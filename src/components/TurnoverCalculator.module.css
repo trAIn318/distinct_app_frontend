@@ -204,6 +204,16 @@
     gap: var(--space-5);
   }
 
+  /* En fila, una etiqueta que ocupa dos lineas empuja SU campo hacia abajo
+     y los tres dejan de compartir linea de base: medido en produccion, 16px
+     de desfase en espanol ("Costo de reemplazar a una persona" ocupa dos
+     lineas; en ingles cabe en una). Se reservan las dos lineas siempre, asi
+     que el desfase no depende del idioma ni del ancho. 1.618 es la
+     interlinea del cuerpo (claude.md 2.2). */
+  .label {
+    min-height: calc(2 * 1.618 * var(--text-xs));
+  }
+
   .heading {
     font-size: var(--text-xl);
   }

@@ -136,6 +136,22 @@ describe("la calculadora de coste de rotacion", () => {
     expect(screen.queryByText(en.calculator.ctaButton)).not.toBeInTheDocument();
   });
 
+  it("en espanol los miles van agrupados hasta en los numeros de cuatro cifras", () => {
+    // El espanol, por norma CLDR, NO agrupa los numeros de cuatro cifras:
+    // Intl da "5000 US$" al lado de "120.000 US$". Dentro del mismo bloque
+    // las dos cifras se leen como si fueran de distinta naturaleza, y el
+    // paper publica "$5,000" agrupado. Por eso se fuerza la agrupacion.
+    pintar("es");
+
+    // Se mide contra textContent y no con getByText porque el normalizador
+    // de testing-library convierte el espacio duro de Intl en uno normal.
+    const texto = document.body.textContent;
+
+    expect(texto).toContain("120.000\u00a0US$");
+    expect(texto).toContain("5.000\u00a0US$");
+    expect(texto).not.toMatch(/[^.\d]5000/);
+  });
+
   it("los dos idiomas tienen exactamente las mismas claves", () => {
     const claves = (o, prefijo = "") =>
       Object.entries(o).flatMap(([k, v]) =>
