@@ -421,6 +421,60 @@ export async function autorizarCupos(cuantos) {
   });
 }
 
+/**
+ * GET /api/pay/paquetes/ → {paquetes, cursos_disponibles, cupon}
+ * La tienda de paquetes de cursos de un individuo. Cada paquete es
+ * `{pack_code, courses_included, months_included, precio_usd}`, del más barato
+ * al más caro, y `cursos_disponibles` es CUÁNTOS cursos hay para elegir.
+ *
+ * `cupon` es el CÓDIGO del cupón que se aplicará solo, o `null`. Nunca un
+ * porcentaje: el descuento lo define el cupón en Stripe, y pintar "50%" aquí
+ * sería una cifra inventada que el día que el cupón cambie contradice al
+ * checkout.
+ *
+ * Un 404 significa "hoy no hay tienda" (pagos apagados, paquetes apagados o
+ * catálogo vacío), no un error: es un estado normal y el que hay hoy.
+ */
+export async function getPaquetes() {
+  return _apiAuth("/pay/paquetes/", { respaldo: "Could not load the course packages." });
+}
+
+/**
+ * POST /api/pay/paquetes/comprar/ → {url} de Stripe Checkout.
+ * `packCode` es el único dato que viaja: el `usr_id` lo saca el backend de la
+ * cuenta autenticada y es lo que acaba en los metadatos del pago.
+ */
+export async function comprarPaquete(packCode) {
+  return _apiAuth("/pay/paquetes/comprar/", {
+    method: "POST", body: { pack_code: packCode },
+    respaldo: "Could not start the payment.",
+  });
+}
+
+/**
+ * GET /api/pay/mis-paquetes/ → {compras, cursos_disponibles}
+ * Lo que esta persona YA compró, con los cursos que eligió en cada compra y
+ * `por_elegir` (cuántos le quedan). NO cuelga de los interruptores de venta:
+ * cerrar la tienda no esconde lo ya pagado.
+ */
+export async function getMisPaquetes() {
+  return _apiAuth("/pay/mis-paquetes/", { respaldo: "Could not load your packages." });
+}
+
+/**
+ * POST /api/pay/mis-paquetes/<id>/cursos/ → {elegidos, por_elegir, cursos, entrega}
+ * `ids` son ids DE MOODLE, los que vinieron en `cursos_disponibles`.
+ *
+ * Es idempotente en el backend: repetir la misma elección no gasta el tope dos
+ * veces. Y es todo-o-nada: pasarse del tope no guarda ninguno.
+ */
+export async function elegirCursosDePaquete(purchaseId, ids) {
+  return _apiAuth(`/pay/mis-paquetes/${purchaseId}/cursos/`, {
+    method: "POST", body: { moodle_course_ids: ids },
+    respaldo: "Could not save your course choice.",
+  });
+}
+
 /** GET /api/pay/admin/empresas/ → {empresas: [...]} (solo personal de Distinct). */
 export async function getEmpresasDePago() {
   return _apiAuth("/pay/admin/empresas/", { respaldo: "Could not load the companies." });
