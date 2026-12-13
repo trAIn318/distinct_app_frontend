@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import styles from "./page.module.css";
+import TurnoverCalculator from "../../../components/TurnoverCalculator";
 import { getT } from "../../../i18n/server";
 import { BOOKING_URL } from "../../../lib/config";
 import { getAllPapers, getPaperBySlug } from "../../../lib/insights";
@@ -153,6 +154,21 @@ export default async function PaperPage({ params }) {
                 <p className={styles.calloutHeading}>{paper.callout.heading}</p>
                 <p className={styles.calloutBody}>{paper.callout.body}</p>
               </aside>
+            )}
+
+            {/* La calculadora del coste de rotacion. Va DEBAJO del cuerpo a
+                proposito: el paper que la pide ("The Cost of Not Training")
+                manda al lector aqui con un enlace a #calculator justo despues
+                de ensenarle la formula, para que haga la cuenta con sus
+                propios numeros cuando acaba de leer de donde sale.
+
+                Solo aparece en los papers que la piden por frontmatter. Un
+                paper sobre otra cosa no arrastra una calculadora de rotacion
+                al final. */}
+            {paper.calculator && (
+              <section id="calculator" className={styles.calculator}>
+                <TurnoverCalculator />
+              </section>
             )}
 
             {/* La ficha pide un CTA de demo dentro del artículo. Solo aparece
