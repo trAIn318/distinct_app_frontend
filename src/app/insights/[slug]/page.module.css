@@ -202,6 +202,15 @@
   margin: 0;
 }
 
+/* La calculadora trae su propia tarjeta; aqui solo se le da el aire de los
+   demas bloques del articulo. `scroll-margin-top` porque la regla global solo
+   alcanza a las secciones que cuelgan de <main>, y esta va dentro del
+   articulo: sin el, el salto a #calculator la deja debajo del nav fijo. */
+.calculator {
+  margin: var(--space-10) 0;
+  scroll-margin-top: 88px;
+}
+
 .download {
   border: 1px solid var(--color-border);
   padding: var(--space-6);
