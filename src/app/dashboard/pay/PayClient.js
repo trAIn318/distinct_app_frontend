@@ -13,8 +13,15 @@
  *                      ve un curso muerto u oculto que ya se está cobrando—
  *                      tiene que seguir ahí.
  *   - empresa        → el plan de su compañía y sus acciones (PlanCard).
- *   - individuo      → su membresía (MembershipCard). No comparte ni un campo
- *                      con el panel de empresa: una membresía no tiene cupos.
+ *   - individuo      → su membresía (MembershipCard) y sus paquetes de cursos
+ *                      (PackagesCard). No comparte ni un campo con el panel de
+ *                      empresa: una membresía no tiene cupos. Y los dos son
+ *                      HERMANOS, como en la consola: una suscripción mensual al
+ *                      catálogo y un pago único por unos cursos elegidos son dos
+ *                      productos, se le pueden ofrecer los dos a la vez, y si la
+ *                      tienda de paquetes falla la membresía tiene que seguir ahí
+ *                      (y al revés). Cada uno en su límite de error, porque ser
+ *                      hermanos solo aísla los fallos de RED.
  *   - nada           → el cuerpo viene mínimo a propósito (solo `soy` y si la
  *                      facturación está activa); no se asume ningún otro campo.
  *
@@ -31,6 +38,7 @@ import { isAuthenticated } from "../../../lib/session";
 import { useT } from "../../../i18n/client";
 import PlanCard from "../../../components/PlanCard";
 import MembershipCard from "../../../components/MembershipCard";
+import PackagesCard from "../../../components/PackagesCard";
 import PanelBoundary from "../../../components/PanelBoundary";
 import AdminBillingTable from "../../../components/AdminBillingTable";
 import CatalogPicker from "../../../components/CatalogPicker";
@@ -48,7 +56,7 @@ const FASE = {
   FALLO: "fallo",
 };
 
-export default function PayClient({ pago }) {
+export default function PayClient({ pago, compra }) {
   const t = useT("pay");
   const router = useRouter();
 
@@ -131,7 +139,9 @@ export default function PayClient({ pago }) {
 
   // Los dos sujetos que pueden volver de Stripe son la empresa y el individuo;
   // cada uno con su texto, porque lo que aparecerá es un plan o una membresía.
-  const compra = estado.soy === "empresa" || estado.soy === "individuo";
+  // Se llama `esSujetoDeCompra` y no `compra` porque `compra` es el parámetro
+  // de la URL con el que vuelve un PAQUETE, que es otra cosa.
+  const esSujetoDeCompra = estado.soy === "empresa" || estado.soy === "individuo";
 
   // "Lo comprado YA apareció" = el backend ya no ofrece pagar Y ya no ofrece
   // elegir plan. `!puede_pagar` a secas no alcanza: una empresa sin plan
@@ -144,7 +154,7 @@ export default function PayClient({ pago }) {
 
   return (
     <>
-      {compra && (
+      {esSujetoDeCompra && (
         <AvisoDePago
           pago={pago}
           yaAparecio={!estado.puede_pagar && !haySelector}
@@ -152,7 +162,8 @@ export default function PayClient({ pago }) {
           t={t}
         />
       )}
-      <Panel estado={estado} pago={pago} onRefresh={() => cargar({ silencioso: true })} t={t} />
+      <Panel estado={estado} pago={pago} compra={compra}
+             onRefresh={() => cargar({ silencioso: true })} t={t} />
     </>
   );
 }
@@ -178,7 +189,7 @@ function AvisoDePanelCaido({ t }) {
   );
 }
 
-function Panel({ estado, pago, onRefresh, t }) {
+function Panel({ estado, pago, compra, onRefresh, t }) {
   switch (estado.soy) {
     case "admin_distinct":
       // Hermanos, no anidados: ver la cabecera del archivo. Y cada uno en su
@@ -197,7 +208,19 @@ function Panel({ estado, pago, onRefresh, t }) {
     case "empresa":
       return <PlanCard estado={estado} pagoRecibido={pago === "ok"} onRefresh={onRefresh} />;
     case "individuo":
-      return <MembershipCard estado={estado} pagoRecibido={pago === "ok"} onRefresh={onRefresh} />;
+      return (
+        <>
+          <PanelBoundary fallback={<AvisoDePanelCaido t={t} />}>
+            <MembershipCard estado={estado} pagoRecibido={pago === "ok"} onRefresh={onRefresh} />
+          </PanelBoundary>
+          <PanelBoundary fallback={<AvisoDePanelCaido t={t} />}>
+            {/* `compra` y no `pago`: son dos vueltas de Stripe distintas
+                (?pago=ok es la membresía, ?compra=ok es un paquete) y cada
+                tarjeta solo habla de la suya. */}
+            <PackagesCard compra={compra} onRefresh={onRefresh} />
+          </PanelBoundary>
+        </>
+      );
     default:
       // "nada" y cualquier valor que esta versión no conozca: nada que comprar.
       return (

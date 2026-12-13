@@ -21,6 +21,15 @@ const crearEmpresa = vi.fn();
 const asignarPlan = vi.fn();
 const getCatalogoDeMembresia = vi.fn();
 const guardarCatalogoDeMembresia = vi.fn();
+// Los paquetes de cursos: PackagesCard es hermano de MembershipCard en la rama
+// del individuo, asi que estas cuatro TIENEN que estar en el mock aunque este
+// archivo no pruebe los paquetes. Sin ellas, `getPaquetes` es undefined y la
+// tarjeta revienta al montarse dentro de su limite de error, que es justo el
+// tipo de fallo silencioso que el limite esconde.
+const getPaquetes = vi.fn();
+const getMisPaquetes = vi.fn();
+const comprarPaquete = vi.fn();
+const elegirCursosDePaquete = vi.fn();
 vi.mock("../../../../lib/api", () => ({
   getMiEstadoDePago: (...a) => getMiEstadoDePago(...a),
   iniciarCheckout: (...a) => iniciarCheckout(...a),
@@ -31,6 +40,10 @@ vi.mock("../../../../lib/api", () => ({
   asignarPlan: (...a) => asignarPlan(...a),
   getCatalogoDeMembresia: (...a) => getCatalogoDeMembresia(...a),
   guardarCatalogoDeMembresia: (...a) => guardarCatalogoDeMembresia(...a),
+  getPaquetes: (...a) => getPaquetes(...a),
+  getMisPaquetes: (...a) => getMisPaquetes(...a),
+  comprarPaquete: (...a) => comprarPaquete(...a),
+  elegirCursosDePaquete: (...a) => elegirCursosDePaquete(...a),
 }));
 
 import PayClient from "../PayClient";
@@ -124,6 +137,10 @@ let locationFalso;
 
 beforeEach(() => {
   isAuthenticated.mockReturnValue(true);
+  // Sin tienda y sin compras, PackagesCard no pinta nada: es el estado de hoy
+  // (el catalogo esta vacio) y deja estas pruebas hablando solo de lo suyo.
+  getPaquetes.mockRejectedValue(Object.assign(new Error("cerrada"), { status: 404 }));
+  getMisPaquetes.mockResolvedValue({ compras: [], cursos_disponibles: [] });
   locationFalso = { href: "http://localhost/dashboard/pay", search: "" };
   Object.defineProperty(window, "location", { value: locationFalso, writable: true, configurable: true });
 });
