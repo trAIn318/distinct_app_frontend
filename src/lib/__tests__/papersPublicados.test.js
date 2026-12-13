@@ -27,4 +27,14 @@ describe("los papers publicados", () => {
     // lector vuelve a salir del paper para hacer la cuenta.
     expect(paper.bodyHtml).toContain('href="#calculator"');
   });
+
+  it('incluye "The Missing Layer"', () => {
+    const paper = getAllPapers().find((p) => p.slug === "the-missing-layer");
+    expect(paper).toBeDefined();
+    // El PDF cierra mandando a "distincthospitalitysolutions.com". Dentro del
+    // sitio eso tiene que ser el enlace al formulario de contacto, que vive en
+    // la portada: quien lee ya esta en el sitio y escribirle la direccion es
+    // mandarlo a dar la vuelta.
+    expect(paper.bodyHtml).toContain('href="/#contact"');
+  });
 });
