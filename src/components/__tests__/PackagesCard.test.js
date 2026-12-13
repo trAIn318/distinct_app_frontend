@@ -382,6 +382,26 @@ describe("elegir los cursos", () => {
 
     expect(await screen.findByText(T.errUnknownCourse)).toBeTruthy();
   });
+  it("si el refresco de la membresia falla, la eleccion NO se reporta como fallida", async () => {
+    // La tarjeta de la membresia y esta comparten pantalla y se refrescan
+    // juntas. Si ese refresco revienta, lo que fallo es la OTRA tarjeta: decir
+    // aqui "no se pudo guardar" sobre una eleccion que el backend ya guardo
+    // haria que la persona la repita, y lo que vera es que no cambia nada.
+    elegirCursosDePaquete.mockResolvedValue({
+      elegidos: [11], por_elegir: 2, cursos: [],
+      entrega: { matriculados: [11], faltantes: [], motivo: null },
+    });
+    const onRefresh = vi.fn().mockRejectedValue(error(500));
+
+    render(<PackagesCard onRefresh={onRefresh} />);
+    fireEvent.click(await screen.findByLabelText("Bartender"));
+    fireEvent.click(screen.getByRole("button", { name: T.confirm }));
+
+    expect(await screen.findByText(T.chosenOk)).toBeTruthy();
+    await waitFor(() => expect(onRefresh).toHaveBeenCalled());
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
 });
 
 describe("la vuelta de Stripe", () => {

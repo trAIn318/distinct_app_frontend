@@ -259,7 +259,19 @@ export default function PackagesCard({ compra: avisoDeCompra, onRefresh }) {
               await cargar();
               // La membresía y los paquetes comparten pantalla: refrescar el
               // estado de arriba mantiene las dos tarjetas de acuerdo.
-              if (onRefresh) await onRefresh();
+              //
+              // SU FALLO SE TRAGA A PROPÓSITO. Lo que puede reventar aquí es la
+              // OTRA tarjeta, y propagarlo haría que `confirmar` pintara "no se
+              // pudo guardar" sobre una elección que el backend YA guardó: la
+              // persona la repetiría y vería que no cambia nada. Lo que no se
+              // pudo refrescar es la membresía, y eso ya se ve en su panel.
+              if (onRefresh) {
+                try {
+                  await onRefresh();
+                } catch {
+                  // Nada que hacer aquí: la elección sí se guardó.
+                }
+              }
             }}
           />
         ))}
