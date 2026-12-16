@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import RegisterForm from "./RegisterForm";
 import { getActivePolicy } from "../../lib/api";
 import { getT } from "../../i18n/server";
@@ -25,7 +26,14 @@ export default async function RegisterPage() {
         <span className={styles.eyebrow}>{t("eyebrow")}</span>
         <h1 className={styles.h1}>{t("title")}</h1>
         <p className={styles.copy}>{t("copy")}</p>
-        <RegisterForm policy={policy} />
+        {/* RegisterForm usa useSearchParams() (lee ?next= para saber a donde
+            iba la persona antes de que le pidieran una cuenta). Next exige
+            envolverlo en Suspense para poder prerenderizar la pagina: sin
+            esto, `next build` falla. Mismo caso y mismo remedio que en
+            /login. */}
+        <Suspense fallback={null}>
+          <RegisterForm policy={policy} />
+        </Suspense>
       </div>
     </div>
   );
