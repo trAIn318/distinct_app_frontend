@@ -77,11 +77,6 @@ export default async function CourseDetailPage({ params }) {
     body: `Hi Veronica, Luznedy, and Hugo,\n\nI'd like to know more about the course "${course.title}" (code: ${course.code}).\n\nThank you,\n`,
   };
 
-  const pago = {
-    subject: `Enrollment & Payment — ${course.title}`,
-    body: `Hi Veronica, Luznedy, and Hugo,\n\nI'd like to enroll and arrange payment for the course "${course.title}" (code: ${course.code}).\n\nPlease let me know the next steps.\n\nThank you,\n`,
-  };
-
   return (
     <div className={styles.page}>
       {/* Breadcrumb */}
@@ -108,11 +103,22 @@ export default async function CourseDetailPage({ params }) {
             )}
 
             <div className={styles.actions}>
-              <ContactOwnersButton
-                {...pago}
-                label={t("enrollPay")}
-                className="btn-primary"
-              />
+              {/* "Enroll & Pay" COBRA: lleva a la tienda de paquetes de
+                  cursos. Antes abria un correo a los owners, o sea que pedia
+                  informacion justo en la pantalla donde la persona ya decidio.
+
+                  Es un enlace pelado y no un boton que mire la sesion, a
+                  proposito: PayClient ya manda a /login?next=/dashboard/pay
+                  cuando no hay sesion, y decidirlo tambien aqui serian dos
+                  sitios donde equivocarse.
+
+                  Quien forma a su equipo sigue teniendo "I'm Interested": una
+                  cuenta CON compania recibe 403 de la tienda y no puede
+                  comprar un paquete, asi que para ella este enlace no es el
+                  camino. */}
+              <Link href="/dashboard/pay" className="btn-primary">
+                {t("enrollPay")}
+              </Link>
               <ContactOwnersButton
                 {...interes}
                 label={t("interested")}
@@ -185,11 +191,11 @@ export default async function CourseDetailPage({ params }) {
           <h2 className={styles.footerHeadline}>{t("ctaTitle")}</h2>
           <p className={styles.footerCopy}>{t("ctaBody")}</p>
           <div className={styles.actions}>
-            <ContactOwnersButton
-              {...pago}
-              label={t("enrollPay")}
-              className="btn-primary"
-            />
+            {/* El mismo destino que arriba: la misma etiqueta no puede
+                hacer dos cosas distintas en una pagina. */}
+            <Link href="/dashboard/pay" className="btn-primary">
+              {t("enrollPay")}
+            </Link>
             <ContactOwnersButton
               {...interes}
               label={t("interested")}

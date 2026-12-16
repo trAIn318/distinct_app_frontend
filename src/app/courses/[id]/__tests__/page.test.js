@@ -48,6 +48,23 @@ describe("detalle de curso", () => {
     expect(screen.getAllByText("I'm Interested").length).toBeGreaterThanOrEqual(2);
   });
 
+  it("los dos CTA de pago son enlaces a la tienda de paquetes", async () => {
+    // El boton abria un correo a los owners: pedir informacion, no pagar. La
+    // tienda de paquetes vive en /dashboard/pay y PayClient ya manda al login
+    // con ?next= cuando no hay sesion, asi que el enlace no necesita saber
+    // nada de la sesion.
+    await pintar();
+
+    const enlaces = screen.getAllByRole("link", { name: "Enroll & Pay" });
+    expect(enlaces).toHaveLength(2);
+    for (const enlace of enlaces) {
+      expect(enlace).toHaveAttribute("href", "/dashboard/pay");
+    }
+    // Y ya no queda ningun boton con esa etiqueta: la misma etiqueta no puede
+    // hacer dos cosas distintas en una pagina.
+    expect(screen.queryByRole("button", { name: "Enroll & Pay" })).toBeNull();
+  });
+
   it("ningun CTA de la pagina manda a Outlook ni a un href vacio", async () => {
     const { container } = render(
       await (await import("../page")).default({ params: Promise.resolve({ id: "2" }) })

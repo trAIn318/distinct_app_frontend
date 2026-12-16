@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { loginApi, verifyLoginOtpApi, warmBackend } from "../../lib/api";
 import { saveSession } from "../../lib/session";
+import { safeNextPath } from "../../lib/nextPath";
 import { loadServerPreferences } from "../../lib/preferences";
 import { useT } from "../../i18n/client";
 import { errorMessageFor } from "../../lib/companyAdmin";
@@ -24,7 +25,9 @@ export default function LoginForm() {
   const tr = useT("companyAdmin");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = searchParams?.get("next") || "/";
+  // Filtrado, nunca crudo: `next` lo escribe quien arma el enlace, y esta
+  // pantalla es publica. Ver `lib/nextPath.js`.
+  const nextPath = safeNextPath(searchParams?.get("next"));
 
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -271,7 +274,16 @@ export default function LoginForm() {
 
       <p className={styles.smallNote}>
         {t("noAccount")}{" "}
-        <Link href="/register" className={styles.inlineLink}>
+        {/* El destino tiene que sobrevivir al salto login -> registro: quien
+            llega sin cuenta desde "Enroll & Pay" se registra y tiene que
+            terminar en la tienda, no en la portada. Mismo patron que el
+            enlace de recuperar contrasena de aqui arriba. */}
+        <Link
+          href={`/register${
+            nextPath !== "/" ? `?next=${encodeURIComponent(nextPath)}` : ""
+          }`}
+          className={styles.inlineLink}
+        >
           {t("signUp")}
         </Link>
       </p>

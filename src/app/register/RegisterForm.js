@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { registerApi, verifyRegisterOtpApi } from "../../lib/api";
 import { saveSession } from "../../lib/session";
+import { safeNextPath } from "../../lib/nextPath";
 import { useT } from "../../i18n/client";
 import { errorMessageFor } from "../../lib/companyAdmin";
 import styles from "../login/page.module.css";
@@ -29,6 +30,12 @@ export default function RegisterForm({ policy }) {
   // un correo. Ver la nota de `errorMessageFor` en lib/companyAdmin.js.
   const tr = useT("companyAdmin");
   const router = useRouter();
+  const searchParams = useSearchParams();
+  // A donde iba la persona antes de que le pidieran una cuenta. Mismo contrato
+  // que en LoginForm: el destino viaja en `next` y la portada es el valor por
+  // omision. Sin esto, quien llega desde "Enroll & Pay" de una ficha de curso
+  // crea su cuenta y aterriza en la portada, sin haber visto nunca la tienda.
+  const nextPath = safeNextPath(searchParams?.get("next"));
 
   const [form, setForm] = useState({
     first_name: "",
@@ -132,7 +139,7 @@ export default function RegisterForm({ policy }) {
         refresh: data.refresh,
         user: data.user,
       });
-      router.push("/");
+      router.push(nextPath);
       router.refresh();
     } catch (err) {
       setError(errorMessageFor(err, tr, { safe: true }));
@@ -302,7 +309,15 @@ export default function RegisterForm({ policy }) {
 
         <p className={styles.smallNote}>
           {t("haveAccount")}{" "}
-          <Link href="/login" className={styles.inlineLink}>
+          {/* El destino viaja en los dos sentidos: quien llega al registro
+              con un destino pendiente y resulta que ya tenia cuenta, vuelve
+              al login sin perderlo. */}
+          <Link
+            href={`/login${
+              nextPath !== "/" ? `?next=${encodeURIComponent(nextPath)}` : ""
+            }`}
+            className={styles.inlineLink}
+          >
             {t("signIn")}
           </Link>
         </p>
