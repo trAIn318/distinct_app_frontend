@@ -36,7 +36,8 @@
     "adminCompany": "Administrar empresa",
     "eval": "Evaluación",
     "pay": "Pago",
-    "analytics": "Analíticas"
+    "analytics": "Analíticas",
+    "analyticsGroups": "Grupos de compañías"
   },
   "rail": {
     "home": "Inicio",

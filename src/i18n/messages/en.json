@@ -36,7 +36,8 @@
     "adminCompany": "Admin Company",
     "eval": "Eval",
     "pay": "Pay",
-    "analytics": "Analytics"
+    "analytics": "Analytics",
+    "analyticsGroups": "Company groups"
   },
   "rail": {
     "home": "Home",
