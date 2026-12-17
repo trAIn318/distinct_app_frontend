@@ -739,6 +739,40 @@ export async function updateProperty(id, changes) {
   return authFetch(`/analytics/properties/${id}/`, { method: "PATCH", body: changes });
 }
 
+/** GET /api/analytics/groups/ — grupos con sus compañías y las compañías sin grupo. Solo el dueño. */
+export async function getGroups() {
+  const data = await authFetch("/analytics/groups/");
+  return { groups: data?.groups ?? [], unassigned: data?.unassigned ?? [] };
+}
+
+/** POST /api/analytics/groups/ — crea un grupo. */
+export async function createGroup({ name }) {
+  return authFetch("/analytics/groups/", { method: "POST", body: { name } });
+}
+
+/** PATCH /api/analytics/groups/<id>/ — renombra un grupo. */
+export async function renameGroup(id, name) {
+  return authFetch(`/analytics/groups/${id}/`, { method: "PATCH", body: { name } });
+}
+
+/** DELETE /api/analytics/groups/<id>/ — borra un grupo sin compañías. */
+export async function deleteGroup(id) {
+  return authFetch(`/analytics/groups/${id}/`, { method: "DELETE" });
+}
+
+/** POST /api/analytics/groups/<id>/companies/ — mete una compañía al grupo. */
+export async function assignCompany(groupId, compId) {
+  return authFetch(`/analytics/groups/${groupId}/companies/`, {
+    method: "POST",
+    body: { comp_id: compId },
+  });
+}
+
+/** DELETE /api/analytics/groups/<id>/companies/<comp_id>/ — saca una compañía del grupo. */
+export async function unassignCompany(groupId, compId) {
+  return authFetch(`/analytics/groups/${groupId}/companies/${compId}/`, { method: "DELETE" });
+}
+
 /** POST /api/analytics/uploads/preview/ — dry-run (no escribe). */
 export async function previewUpload(propertyId, file) {
   const fd = new FormData();
