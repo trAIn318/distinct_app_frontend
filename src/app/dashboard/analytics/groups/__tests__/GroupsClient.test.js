@@ -132,4 +132,71 @@ describe("GroupsClient", () => {
     expect(alert.textContent.length).toBeGreaterThan(0);
     expect(screen.queryByText(/Traceback crudo/)).not.toBeInTheDocument();
   });
+
+  async function renderLoaded() {
+    render(<GroupsClient />);
+    await waitFor(() => expect(screen.getByText("Grupo Andino")).toBeInTheDocument());
+    return screen.getByText("Grupo Andino").closest("li");
+  }
+
+  it("renombra un grupo y recarga la lista", async () => {
+    getGroups
+      .mockResolvedValueOnce(INITIAL)
+      .mockResolvedValueOnce({
+        ...INITIAL,
+        groups: [{ ...INITIAL.groups[0], name: "Grupo Pacifico" }],
+      });
+    renameGroup.mockResolvedValue({ group: { id: 1, name: "Grupo Pacifico", companies: [] } });
+    const item = await renderLoaded();
+    fireEvent.click(within(item).getByRole("button", { name: /renombrar|rename/i }));
+    fireEvent.change(within(item).getByRole("textbox"), { target: { value: "Grupo Pacifico" } });
+    fireEvent.click(within(item).getByRole("button", { name: /guardar nombre|save name/i }));
+    await waitFor(() => expect(renameGroup).toHaveBeenCalledWith(1, "Grupo Pacifico"));
+    await waitFor(() => expect(getGroups).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByText("Grupo Pacifico")).toBeInTheDocument());
+    expect(within(screen.getByText("Grupo Pacifico").closest("li")).queryByRole("textbox")).toBeNull();
+  });
+
+  it("elimina un grupo y recarga la lista", async () => {
+    getGroups
+      .mockResolvedValueOnce(INITIAL)
+      .mockResolvedValueOnce({ groups: [], unassigned: INITIAL.unassigned });
+    deleteGroup.mockResolvedValue({});
+    const item = await renderLoaded();
+    fireEvent.click(within(item).getByRole("button", { name: /eliminar grupo|delete group/i }));
+    await waitFor(() => expect(deleteGroup).toHaveBeenCalledWith(1));
+    await waitFor(() => expect(getGroups).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.queryByText("Grupo Andino")).not.toBeInTheDocument());
+  });
+
+  it("saca una compania del grupo y recarga la lista", async () => {
+    getGroups
+      .mockResolvedValueOnce(INITIAL)
+      .mockResolvedValueOnce({
+        groups: [{ ...INITIAL.groups[0], companies: [] }],
+        unassigned: [...INITIAL.unassigned, { comp_id: 10, company_name: "Hotel Sol" }],
+      });
+    unassignCompany.mockResolvedValue({});
+    const item = await renderLoaded();
+    fireEvent.click(within(item).getByRole("button", { name: /(quitar|remove) hotel sol/i }));
+    await waitFor(() => expect(unassignCompany).toHaveBeenCalledWith(1, 10));
+    await waitFor(() => expect(getGroups).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(within(item).getByText(/no tiene compa|has no companies/i)).toBeInTheDocument());
+  });
+
+  it("si renombrar responde 409 deja el editor abierto y muestra el error traducido", async () => {
+    getGroups.mockResolvedValue(INITIAL);
+    const err = new Error("Ya existe un grupo con ese nombre.");
+    err.status = 409;
+    renameGroup.mockRejectedValue(err);
+    const item = await renderLoaded();
+    fireEvent.click(within(item).getByRole("button", { name: /renombrar|rename/i }));
+    fireEvent.change(within(item).getByRole("textbox"), { target: { value: "Repetido" } });
+    fireEvent.click(within(item).getByRole("button", { name: /guardar nombre|save name/i }));
+    const alert = await within(item).findByRole("alert");
+    expect(alert.textContent).not.toMatch(/Ya existe un grupo con ese nombre/);
+    expect(alert.textContent).toMatch(/nombre|name/i);
+    expect(within(item).getByRole("textbox")).toHaveValue("Repetido");
+    expect(getGroups).toHaveBeenCalledTimes(1);
+  });
 });
