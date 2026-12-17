@@ -117,6 +117,112 @@ describe("GroupsClient", () => {
     expect(alert.textContent).not.toMatch(/persona|person|equipo|team/i);
   });
 
+  it("asignar con 409 dice que la compania ya esta en otro grupo, no habla de nombres", async () => {
+    getGroups.mockResolvedValue(INITIAL);
+    const err = new Error("La compañía ya pertenece a otro grupo.");
+    err.status = 409;
+    assignCompany.mockRejectedValue(err);
+    const item = await renderLoaded();
+    fireEvent.change(within(item).getByRole("combobox"), { target: { value: "20" } });
+    fireEvent.click(within(item).getByRole("button", { name: /asignar|assign/i }));
+    const alert = await within(item).findByRole("alert");
+    expect(alert.textContent).toMatch(/otro grupo|another group/i);
+    expect(alert.textContent).not.toMatch(/nombre|name/i);
+  });
+
+  it("eliminar con 409 dice que el grupo aun tiene companias, no habla de nombres", async () => {
+    getGroups.mockResolvedValue(INITIAL);
+    const err = new Error("El grupo tiene compañías; quítalas primero.");
+    err.status = 409;
+    deleteGroup.mockRejectedValue(err);
+    const item = await renderLoaded();
+    fireEvent.click(within(item).getByRole("button", { name: /eliminar grupo|delete group/i }));
+    const alert = await within(item).findByRole("alert");
+    expect(alert.textContent).toMatch(/compa(ñ|n)ias|companies/i);
+    expect(alert.textContent).not.toMatch(/nombre|name/i);
+  });
+
+  it("un 403 muestra el texto de permisos y no el generico", async () => {
+    getGroups.mockResolvedValue(INITIAL);
+    const err = new Error("No autorizado.");
+    err.status = 403;
+    createGroup.mockRejectedValue(err);
+    render(<GroupsClient />);
+    await waitFor(() => expect(screen.getByText("Grupo Andino")).toBeInTheDocument());
+    fireEvent.change(screen.getByRole("textbox", { name: /nombre|name/i }), { target: { value: "X" } });
+    fireEvent.click(screen.getByRole("button", { name: /crear grupo|create group/i }));
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toMatch(/permiso|permission/i);
+  });
+
+  it("un nombre solo con espacios muestra el aviso en vez de callar", async () => {
+    getGroups.mockResolvedValue(INITIAL);
+    render(<GroupsClient />);
+    await waitFor(() => expect(screen.getByText("Grupo Andino")).toBeInTheDocument());
+    const input = screen.getByRole("textbox", { name: /nombre|name/i });
+    fireEvent.change(input, { target: { value: "   " } });
+    fireEvent.submit(input.closest("form"));
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent.length).toBeGreaterThan(0);
+    expect(createGroup).not.toHaveBeenCalled();
+  });
+
+  it("renombrar con espacios muestra el aviso en la fila", async () => {
+    getGroups.mockResolvedValue(INITIAL);
+    const item = await renderLoaded();
+    fireEvent.click(within(item).getByRole("button", { name: /renombrar|rename/i }));
+    fireEvent.change(within(item).getByRole("textbox"), { target: { value: "  " } });
+    fireEvent.click(within(item).getByRole("button", { name: /guardar nombre|save name/i }));
+    const alert = await within(item).findByRole("alert");
+    expect(alert.textContent.length).toBeGreaterThan(0);
+    expect(renameGroup).not.toHaveBeenCalled();
+  });
+
+  it("cada boton por fila nombra el grupo al que actua", async () => {
+    getGroups.mockResolvedValue({
+      groups: [
+        { id: 1, name: "Grupo Andino", companies: [] },
+        { id: 2, name: "Grupo Caribe", companies: [] },
+      ],
+      unassigned: INITIAL.unassigned,
+    });
+    render(<GroupsClient />);
+    await waitFor(() => expect(screen.getByText("Grupo Andino")).toBeInTheDocument());
+    expect(screen.getByRole("button", { name: /(eliminar grupo|delete group) grupo andino/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /(eliminar grupo|delete group) grupo caribe/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /(renombrar|rename) grupo caribe/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /(asignar|assign) grupo andino/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Grupo Caribe" })).toBeInTheDocument();
+  });
+
+  it("mientras una accion vuela no deja lanzar otra en otro grupo", async () => {
+    getGroups.mockResolvedValue({
+      groups: [
+        { id: 1, name: "Grupo Andino", companies: [] },
+        { id: 2, name: "Grupo Caribe", companies: [] },
+      ],
+      unassigned: [],
+    });
+    let release;
+    deleteGroup.mockImplementation(() => new Promise((res) => { release = res; }));
+    render(<GroupsClient />);
+    await waitFor(() => expect(screen.getByText("Grupo Andino")).toBeInTheDocument());
+    const [a, b] = screen.getAllByRole("button", { name: /eliminar grupo|delete group/i });
+    fireEvent.click(a);
+    await waitFor(() => expect(b).toBeDisabled());
+    fireEvent.click(b);
+    expect(deleteGroup).toHaveBeenCalledTimes(1);
+    release({});
+    await waitFor(() => expect(b).not.toBeDisabled());
+  });
+
+  it("muestra la explicacion de que agrupar abre los datos entre companias", async () => {
+    getGroups.mockResolvedValue(INITIAL);
+    render(<GroupsClient />);
+    await waitFor(() => expect(screen.getByText("Grupo Andino")).toBeInTheDocument());
+    expect(screen.getByText(/ver(lo|las)? juntas|together/i)).toBeInTheDocument();
+  });
+
   it("no pinta el texto crudo del backend en el error", async () => {
     getGroups.mockResolvedValue(INITIAL);
     const err = new Error("Traceback crudo del servidor XYZ");

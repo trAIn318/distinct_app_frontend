@@ -5,15 +5,17 @@
  * Solo el dueño la usa (el backend responde 403 a cualquier otro rol): meter
  * compañías en un grupo ensancha lo que los admins del grupo ven en analítica.
  *
- * Mismo patrón que PropertiesClient.js: guard de auth con
- * useEffect/router.replace, useT() por namespace y errorMessageFor(err, tr,
- * { safe: true }) para que el texto crudo del backend (español escrito a mano)
- * NO se pinte. La membresía SOLO se lee de getGroups(): las respuestas de
+ * Parecido a PropertiesClient.js (useT() por namespace y errorMessageFor(err,
+ * tr, { safe: true }) para que el texto crudo del backend, escrito a mano en
+ * español, NO se pinte), pero DIVERGE a propósito en el guard de auth: aquí la
+ * sesión se lee con useSyncExternalStore y no con setState dentro de un
+ * useEffect, que es lo que dispara react-hooks/set-state-in-effect (el error
+ * que PropertiesClient.js arrastra en la línea base de lint). La membresía SOLO se lee de getGroups(): las respuestas de
  * POST/PATCH traen `companies: []` siempre, así que cada mutación recarga la
  * lista y se pinta desde ahí.
  */
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import {
   getGroups,
@@ -48,7 +50,12 @@ export default function GroupsClient() {
   const [createError, setCreateError] = useState(null);
 
   // Estado por fila: qué grupo está ocupado y de cuál es el error visible.
+  // `busyId` pinta (deshabilita todas las filas mientras algo vuela); `busyRef`
+  // es la guarda real, porque dos clics en el mismo render leerían el mismo
+  // estado. `loadSeq` descarta una lista vieja que llega después de una nueva.
   const [busyId, setBusyId] = useState(null);
+  const busyRef = useRef(false);
+  const loadSeq = useRef(0);
   const [rowError, setRowError] = useState(null); // { id, message }
   const [editingId, setEditingId] = useState(null);
   const [editName, setEditName] = useState("");
@@ -60,19 +67,24 @@ export default function GroupsClient() {
     }
   }, [router]);
 
-  // Un 409 aquí es un conflicto de grupos (nombre repetido, compañía ya en otro
-  // grupo, grupo con compañías); el 409 genérico de `errorMessageFor` habla de
-  // personas en un equipo y sería falso.
-  function messageFor(err) {
-    if (err && err.status === 409) return t("groupConflict");
+  // Un 409 aquí es un conflicto de grupos y cada acción tiene el suyo (nombre
+  // repetido, compañía ya en otro grupo, grupo con compañías): quien llama dice
+  // cuál. El 409 genérico de `errorMessageFor` habla de personas en un equipo y
+  // sería falso.
+  function messageFor(err, conflictKey) {
+    if (conflictKey && err && err.status === 409) return t(conflictKey);
     return errorMessageFor(err, tr, { safe: true });
   }
 
   async function loadGroups() {
+    const mine = ++loadSeq.current;
     try {
-      setData(await getGroups());
+      const d = await getGroups();
+      if (mine !== loadSeq.current) return;
+      setData(d);
       setListError(null);
     } catch (err) {
+      if (mine !== loadSeq.current) return;
       setListError(messageFor(err));
       setData({ groups: [], unassigned: [] });
     }
@@ -81,15 +93,16 @@ export default function GroupsClient() {
   useEffect(() => {
     if (!ready) return;
     let cancelled = false;
+    const mine = ++loadSeq.current;
     getGroups()
       .then((d) => {
-        if (!cancelled) {
+        if (!cancelled && mine === loadSeq.current) {
           setData(d);
           setListError(null);
         }
       })
       .catch((err) => {
-        if (!cancelled) {
+        if (!cancelled && mine === loadSeq.current) {
           setListError(messageFor(err));
           setData({ groups: [], unassigned: [] });
         }
@@ -106,21 +119,28 @@ export default function GroupsClient() {
   async function handleCreate(e) {
     e.preventDefault();
     setCreateError(null);
-    if (!newName.trim()) return;
+    if (!newName.trim()) {
+      setCreateError(tr("errors.nameRequired"));
+      return;
+    }
     setCreating(true);
     try {
       await createGroup({ name: newName });
       await loadGroups();
       setNewName("");
     } catch (err) {
-      setCreateError(messageFor(err));
+      setCreateError(messageFor(err, "groupNameTaken"));
     } finally {
       setCreating(false);
     }
   }
 
   // Ejecuta una mutación sobre la fila `id`, recarga y deja el error en la fila.
-  async function mutate(id, action, onDone) {
+  // Una a la vez: mientras una vuela no entra otra (si no, la que termina
+  // primero libera a la otra fila y las recargas pueden llegar desordenadas).
+  async function mutate(id, action, conflictKey, onDone) {
+    if (busyRef.current) return;
+    busyRef.current = true;
     setRowError(null);
     setBusyId(id);
     try {
@@ -128,8 +148,9 @@ export default function GroupsClient() {
       await loadGroups();
       if (onDone) onDone();
     } catch (err) {
-      setRowError({ id, message: messageFor(err) });
+      setRowError({ id, message: messageFor(err, conflictKey) });
     } finally {
+      busyRef.current = false;
       setBusyId(null);
     }
   }
@@ -141,20 +162,26 @@ export default function GroupsClient() {
   }
 
   function handleRenameSave(g) {
-    if (!editName.trim()) return;
-    mutate(g.id, () => renameGroup(g.id, editName), () => setEditingId(null));
+    if (!editName.trim()) {
+      setRowError({ id: g.id, message: tr("errors.nameRequired") });
+      return;
+    }
+    mutate(g.id, () => renameGroup(g.id, editName), "groupNameTaken", () =>
+      setEditingId(null)
+    );
   }
 
   function handleAssign(g) {
     const compId = Number(pick[g.id]);
     if (!compId) return;
-    mutate(g.id, () => assignCompany(g.id, compId), () =>
+    mutate(g.id, () => assignCompany(g.id, compId), "groupCompanyTaken", () =>
       setPick((p) => ({ ...p, [g.id]: "" }))
     );
   }
 
   return (
     <section className={styles.card}>
+      <p className={styles.muted}>{t("groupsMetaDescription")}</p>
       <form className={styles.newForm} onSubmit={handleCreate}>
         <label className={styles.field}>
           <span className={styles.fieldLabel}>{t("groupName")}</span>
@@ -201,7 +228,7 @@ export default function GroupsClient() {
                       />
                     </label>
                   ) : (
-                    <span className={styles.propName}>{g.name}</span>
+                    <h3 className={styles.propName}>{g.name}</h3>
                   )}
 
                   {g.companies.length === 0 ? (
@@ -217,7 +244,7 @@ export default function GroupsClient() {
                             onClick={() =>
                               mutate(g.id, () => unassignCompany(g.id, c.comp_id))
                             }
-                            disabled={busyId === g.id}
+                            disabled={busyId !== null}
                             aria-label={`${t("unassign")} ${c.company_name}`}
                           >
                             {t("unassign")}
@@ -250,7 +277,8 @@ export default function GroupsClient() {
                         type="button"
                         className={styles.ghostButton}
                         onClick={() => handleAssign(g)}
-                        disabled={busyId === g.id || !pick[g.id]}
+                        disabled={busyId !== null || !pick[g.id]}
+                        aria-label={`${t("assign")} ${g.name}`}
                       >
                         {t("assign")}
                       </button>
@@ -277,7 +305,8 @@ export default function GroupsClient() {
                           type="button"
                           className="btn-primary"
                           onClick={() => handleRenameSave(g)}
-                          disabled={busyId === g.id}
+                          disabled={busyId !== null}
+                          aria-label={`${t("saveName")} ${g.name}`}
                         >
                           {t("saveName")}
                         </button>
@@ -287,6 +316,7 @@ export default function GroupsClient() {
                         type="button"
                         className={styles.ghostButton}
                         onClick={() => startRename(g)}
+                        aria-label={`${t("rename")} ${g.name}`}
                       >
                         {t("rename")}
                       </button>
@@ -294,8 +324,11 @@ export default function GroupsClient() {
                     <button
                       type="button"
                       className={styles.ghostButton}
-                      onClick={() => mutate(g.id, () => deleteGroup(g.id))}
-                      disabled={busyId === g.id}
+                      onClick={() =>
+                        mutate(g.id, () => deleteGroup(g.id), "groupHasCompanies")
+                      }
+                      disabled={busyId !== null}
+                      aria-label={`${t("deleteGroup")} ${g.name}`}
                     >
                       {t("deleteGroup")}
                     </button>

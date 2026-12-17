@@ -1,4 +1,4 @@
-/* Página "Mis propiedades" (analytics) — mismo lenguaje visual obsidian/ivory/gold
+/* Página "Grupos de compañías" (analytics) — mismo lenguaje visual obsidian/ivory/gold
    que src/app/dashboard/analytics/page.module.css (misma jerarquía de
    card/field/error/ghostButton). */
 
@@ -52,14 +52,6 @@
   margin-bottom: var(--space-6);
 }
 
-.cardTitle {
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 300;
-  color: var(--color-ivory);
-  margin: 0 0 var(--space-5) 0;
-}
-
 .muted {
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -76,17 +68,6 @@
   font-size: var(--text-sm);
   line-height: 1.5;
   margin: var(--space-4) 0;
-}
-
-.success {
-  background: rgba(201, 169, 110, 0.1);
-  border-left: 2px solid var(--color-gold);
-  color: var(--color-ivory);
-  padding: var(--space-3) var(--space-4);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  margin: 0 0 var(--space-4) 0;
 }
 
 /* ── campos: renombrar / alta ──────────────────────────────────────── */
@@ -126,7 +107,7 @@
   box-shadow: 0 0 0 1px var(--gold-30), 0 0 16px var(--gold-08);
 }
 
-/* ── mini-form inline "+ Agregar propiedad" ──────────────────────────── */
+/* ── mini-form de alta de grupo ──────────────────────────── */
 
 .newForm {
   display: flex;
@@ -136,7 +117,7 @@
   margin-bottom: var(--space-6);
 }
 
-/* ── lista de propiedades ─────────────────────────────────────────────── */
+/* ── lista de grupos ─────────────────────────────────────────────── */
 
 .propList {
   list-style: none;
@@ -155,43 +136,12 @@
   gap: var(--space-3);
 }
 
-.propInfo {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-}
-
 .propName {
+  margin: 0;
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: 500;
   color: var(--color-ivory);
-}
-
-.propMeta {
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  color: var(--color-smoke);
-}
-
-.badgeActive,
-.badgeInactive {
-  font-family: var(--font-label);
-  font-size: var(--text-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid currentColor;
-}
-
-.badgeActive {
-  color: var(--color-gold);
-}
-
-.badgeInactive {
-  color: var(--color-smoke);
 }
 
 .selectFooter {

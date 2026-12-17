@@ -632,11 +632,15 @@ async function authFetch(path, { method = "GET", body } = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(
+    const err = new Error(
       data.detail ||
         (Array.isArray(data.errors) && data.errors[0]) ||
         "Something went wrong. Please try again."
     );
+    // Sin el estado, errorMessageFor no puede distinguir 403/404/409 y todo
+    // acaba en "algo salió mal" (mismo patrón que startTraining y _errorDe).
+    err.status = res.status;
+    throw err;
   }
   return data;
 }
