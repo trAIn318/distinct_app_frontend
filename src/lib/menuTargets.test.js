@@ -65,6 +65,20 @@ describe("resolveMenuTarget", () => {
     expect(menuLabelKey("dashboard/analytics")).toBe("analytics");
   });
 
+  it("manda dashboard/analytics/groups a su pantalla, no a /coming-soon", () => {
+    expect(resolveMenuTarget("dashboard/analytics/groups")).toEqual({
+      type: "route", href: "/dashboard/analytics/groups",
+    });
+    expect(resolveMenuTarget("/dashboard/analytics/groups")).toEqual({
+      type: "route", href: "/dashboard/analytics/groups",
+    });
+  });
+  it("traduce el titulo de dashboard/analytics/groups desde el namespace menu", () => {
+    expect(menuLabelKey("dashboard/analytics/groups")).toBe("analyticsGroups");
+    const tMenu = (k) => ({ analyticsGroups: "Grupos" }[k]);
+    expect(getMenuLabel({ url: "dashboard/analytics/groups", title: "Groups" }, tMenu)).toBe("Grupos");
+  });
+
   it("settings/admin-company lleva al panel y no a En construcción", () => {
     expect(resolveMenuTarget("settings/admin-company")).toEqual({
       type: "route", href: "/settings/admin-company",

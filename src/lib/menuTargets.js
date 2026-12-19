@@ -43,6 +43,7 @@ export function resolveMenuTarget(url) {
   if (key === "settings/language") return { type: "language" };
   if (key === "dashboard/eval") return { type: "route", href: "/dashboard/eval" };
   if (key === "dashboard/analytics") return { type: "route", href: "/dashboard/analytics" };
+  if (key === "dashboard/analytics/groups") return { type: "route", href: "/dashboard/analytics/groups" };
   if (key === "dashboard/pay") return { type: "route", href: "/dashboard/pay" };
   if (key === "settings/admin-company") return { type: "route", href: "/settings/admin-company" };
   return { type: "route", href: "/coming-soon" };
@@ -63,6 +64,7 @@ const MENU_LABEL_KEYS = {
   "dashboard/eval": "eval",
   "dashboard/pay": "pay",
   "dashboard/analytics": "analytics",
+  "dashboard/analytics/groups": "analyticsGroups",
 };
 
 export function menuLabelKey(url) {
